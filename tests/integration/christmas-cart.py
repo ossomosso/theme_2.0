@@ -11,7 +11,7 @@ def request(path, data=None):
     body = json.dumps(data).encode() if data is not None else None
     req = urllib.request.Request('https://ossomosso.com' + path, data=body, headers={
         'Content-Type': 'application/json', 'Accept': 'application/json',
-        'User-Agent': 'Ossomosso Christmas verification', 'Origin': 'https://ossomosso.com'
+        'User-Agent': 'Mozilla/5.0', 'Origin': 'https://ossomosso.com'
     })
     for attempt in range(4):
         time.sleep(0.8)

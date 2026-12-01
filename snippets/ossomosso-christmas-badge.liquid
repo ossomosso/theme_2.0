@@ -1,7 +1,3 @@
-{% doc %}
-  Renders a conditional Christmas offer over an eligible product image.
-  @param {product} product_resource - Product to show
-{% enddoc %}
 {%- capture active -%}{% render 'ossomosso-christmas-active' %}{%- endcapture -%}
 {%- capture eligible -%}{% render 'ossomosso-christmas-eligible', product_resource: product_resource %}{%- endcapture -%}
 {%- if active == '1' and eligible == '1' and product_resource.available -%}

@@ -1,6 +1,3 @@
-{% doc %}
-  Returns 1 while the enabled Christmas campaign is within its end date, otherwise 0.
-{% enddoc %}
 {%- liquid
   assign active = 0
   assign current_time = 'now' | date: '%s' | plus: 0

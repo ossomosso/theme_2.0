@@ -1,7 +1,3 @@
-{% doc %}
-  Returns 1 for a Christmas-eligible product, otherwise 0.
-  @param {product} product_resource - Product to check
-{% enddoc %}
 {%- liquid
   assign eligible = 0
   assign product_id = product_resource.id | append: ''
