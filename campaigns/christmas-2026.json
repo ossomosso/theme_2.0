@@ -1,0 +1,42 @@
+{
+  "automaticBasicDiscount": {
+    "title": "Navidad · 20% al comprar 2+",
+    "startsAt": "2026-12-01T08:06:10Z",
+    "endsAt": "2026-12-23T23:00:00Z",
+    "context": {
+      "all": "ALL"
+    },
+    "combinesWith": {
+      "orderDiscounts": false,
+      "productDiscounts": false,
+      "shippingDiscounts": false
+    },
+    "minimumRequirement": {
+      "quantity": {
+        "greaterThanOrEqualToQuantity": "2"
+      }
+    },
+    "customerGets": {
+      "value": {
+        "percentage": 0.2
+      },
+      "items": {
+        "products": {
+          "productsToAdd": [
+            "gid://shopify/Product/15772627894604",
+            "gid://shopify/Product/15776539803980",
+            "gid://shopify/Product/15935425544524",
+            "gid://shopify/Product/15935528829260",
+            "gid://shopify/Product/15935727239500",
+            "gid://shopify/Product/16132697391436",
+            "gid://shopify/Product/16133249007948",
+            "gid://shopify/Product/16286192533836",
+            "gid://shopify/Product/16286209573196"
+          ]
+        }
+      }
+    }
+  },
+  "discountId": "gid://shopify/DiscountAutomaticNode/2300656091468",
+  "timezone": "Europe/Madrid"
+}

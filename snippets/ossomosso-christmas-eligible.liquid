@@ -1,0 +1,13 @@
+{% doc %}
+  Returns 1 for a Christmas-eligible product, otherwise 0.
+  @param {product} product_resource - Product to check
+{% enddoc %}
+{%- liquid
+  assign eligible = 0
+  assign product_id = product_resource.id | append: ''
+  case product_id
+    when '15772627894604' or '15776539803980' or '15935425544524' or '15935528829260' or '15935727239500' or '16132697391436' or '16133249007948' or '16286192533836' or '16286209573196'
+      assign eligible = 1
+  endcase
+  echo eligible
+-%}

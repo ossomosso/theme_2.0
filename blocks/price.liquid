@@ -90,7 +90,12 @@
     </div>
   {%- endif -%}
 </product-price>
-{% if show_newsletter_offer and settings.black_friday_enabled == false %}
+{%- capture christmas_active -%}{% render 'ossomosso-christmas-active' %}{%- endcapture -%}
+{%- capture christmas_eligible -%}{% render 'ossomosso-christmas-eligible', product_resource: product_resource %}{%- endcapture -%}
+{% if show_newsletter_offer and christmas_active == '1' and christmas_eligible == '1' %}
+  <p class="osso-christmas-price-note">{{ 'ossomosso_christmas.pdp' | t }}</p>
+{% endif %}
+{% if show_newsletter_offer and settings.black_friday_enabled == false and christmas_active != '1' %}
   {% render 'ossomosso-product-newsletter', block_id: block.id, variant: selected_variant %}
 {% endif %}
 

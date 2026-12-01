@@ -520,6 +520,19 @@
     "home_description": "Discover lamps and vases by Ossomosso. Independent design, 3D printed and made to order in Madrid. Find your favourite piece and colour.",
     "brand_intro": "Ossomosso. Designer lamps and vases, 3D printed for your home."
 },
+  "ossomosso_christmas": {
+    "banner": "BUY ANY 2+, SAVE 20%",
+    "eyebrow": "GIFTS TO KEEP",
+    "title": "A Christmas",
+    "emphasis": "by design.",
+    "offer": "Buy any 2+, save 20%.",
+    "body": "A little light for someone special. A piece for you. Mix your favourite lamps and vases and give thoughtful design this Christmas.",
+    "cta": "Find your gifts",
+    "terms": "Until December 23. Automatically applied to lamps and vases when you buy 2 or more pieces. Bulb upgrades excluded. Cannot be combined with other codes.",
+    "badge": "20% OFF WITH 2+",
+    "pdp": "Save 20% when you buy 2 or more lamps or vases. Automatically applied in your cart until December 23. Cannot be combined with other codes.",
+    "cart": "Christmas: save 20% when you buy 2 or more lamps or vases. Bulb upgrades do not count towards the offer. Until December 23; cannot be combined."
+},
   "ossomosso_bf": {
     "up_to": "UP TO {{ rate }}%",
     "banner": "UP TO 30% OFF",

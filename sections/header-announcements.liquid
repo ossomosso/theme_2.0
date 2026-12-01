@@ -8,7 +8,12 @@
   ></script>
 {% endif %}
 
-{% if settings.black_friday_enabled %}
+{%- capture christmas_active -%}{% render 'ossomosso-christmas-active' %}{%- endcapture -%}
+{% if christmas_active == '1' %}
+  <aside class="osso-christmas-announcement">
+    <a href="{{ routes.all_products_collection_url }}">{{ 'ossomosso_christmas.banner' | t }}</a>
+  </aside>
+{% elsif settings.black_friday_enabled %}
   <aside class="osso-bf-announcement">
     <a href="{{ routes.all_products_collection_url }}"><strong>BLACK FRIDAY</strong><span aria-hidden="true"> — </span>{{ 'ossomosso_bf.banner' | t }}<span aria-hidden="true"> ↗</span></a>
   </aside>

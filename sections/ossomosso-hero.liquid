@@ -3,6 +3,7 @@
   Two-column layout: text left, image/visual right
 {% endcomment %}
 
+{%- capture christmas_active -%}{% render 'ossomosso-christmas-active' %}{%- endcapture -%}
 {% liquid
   assign eyebrow = section.settings.eyebrow
   assign title = section.settings.title
@@ -22,7 +23,18 @@
   assign caption = section.settings.caption
   assign default_brand_intro = 'ossomosso_seo.brand_intro' | t
   assign brand_intro = section.settings.brand_intro | default: default_brand_intro
-  if settings.black_friday_enabled
+  if christmas_active == '1'
+    assign eyebrow = 'ossomosso_christmas.eyebrow' | t
+    assign title = 'ossomosso_christmas.title' | t
+    assign title_emphasis = 'ossomosso_christmas.emphasis' | t
+    assign body_text = 'ossomosso_christmas.body' | t
+    assign primary_button_text = 'ossomosso_christmas.cta' | t
+    assign primary_button_url = routes.all_products_collection_url
+    assign primary_button_color = '#e9c5bf'
+    assign primary_button_ink = '#542b30'
+    assign caption = blank
+    assign image_alt = 'ossomosso_bf.hero_image_alt' | t
+  elsif settings.black_friday_enabled
     assign eyebrow = 'ossomosso_bf.eyebrow' | t
     assign title = 'Black'
     assign title_emphasis = 'Friday'
@@ -170,7 +182,7 @@
   @media (prefers-reduced-motion: reduce) { .osso-hero__btn-primary { transition: none; } }
 </style>
 
-<section class="osso-hero{% if settings.black_friday_enabled %} osso-hero--black-friday{% endif %}" data-section-id="{{ section.id }}">
+<section class="osso-hero{% if christmas_active == '1' %} osso-hero--christmas{% elsif settings.black_friday_enabled %} osso-hero--black-friday{% endif %}" data-section-id="{{ section.id }}">
   <div class="osso-hero__left">
     {% if eyebrow != blank %}
       <p class="osso-hero__eyebrow">{{ eyebrow | escape }}</p>
@@ -185,6 +197,7 @@
       </h1>
     {% endif %}
 
+    {% if christmas_active == '1' %}<p class="osso-christmas-offer">{{ 'ossomosso_christmas.offer' | t }}</p>{% endif %}
     {% if settings.black_friday_enabled %}<p class="osso-bf-hero-offer">{{ 'ossomosso_bf.hero_offer' | t }}</p>{% endif %}
     {% if body_text != blank %}
       <p class="osso-hero__body">{{ body_text | escape }}</p>
@@ -195,9 +208,10 @@
         <a href="{{ primary_button_url }}" class="osso-hero__btn-primary" style="--osso-button-face: {{ primary_button_color }}; --osso-button-ink: {{ primary_button_ink }};"><span>{{ primary_button_text | escape }}</span><span aria-hidden="true">{{ 'icon-arrow.svg' | inline_asset_content }}</span></a>
       {% endif %}
     </div>
+    {% if christmas_active == '1' %}<p class="osso-christmas-terms">{{ 'ossomosso_christmas.terms' | t }}</p>{% endif %}
     <p class="osso-hero__brand">{{ brand_intro | escape }}</p>
 
-    {% if section.settings.scroll_text != blank and settings.black_friday_enabled == false %}<p class="osso-hero__scroll">{{ section.settings.scroll_text | escape }}</p>{% endif %}
+    {% if section.settings.scroll_text != blank and settings.black_friday_enabled == false and christmas_active != '1' %}<p class="osso-hero__scroll">{{ section.settings.scroll_text | escape }}</p>{% endif %}
   </div>
 
   <osso-scroll-lamp class="osso-hero__right">

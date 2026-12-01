@@ -6,6 +6,8 @@
 {%- enddoc -%}
 
 <div class="cart-totals">
+  {%- capture christmas_active -%}{% render 'ossomosso-christmas-active' %}{%- endcapture -%}
+  {% if christmas_active == '1' %}<p class="osso-christmas-cart-note">{{ 'ossomosso_christmas.cart' | t }}</p>{% endif %}
   {% # We need to keep this node in place to allow morphing to work properly # %}
   <div class="cart-totals__original-container cart-primary-typography">
     {%- if cart.cart_level_discount_applications.size > 0 -%}

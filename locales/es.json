@@ -508,6 +508,19 @@
     "home_description": "Descubre las lámparas y jarrones de Ossomosso. Diseño independiente, impresión 3D y fabricación bajo pedido en Madrid. Elige tu pieza y tu color.",
     "brand_intro": "Ossomosso. Lámparas y jarrones de diseño, impresos en 3D para tu hogar."
 },
+  "ossomosso_christmas": {
+    "banner": "COMPRA 2 O MÁS Y AHORRA UN 20%",
+    "eyebrow": "REGALOS QUE SE QUEDAN",
+    "title": "Una Navidad",
+    "emphasis": "con diseño.",
+    "offer": "Compra 2 o más y ahorra un 20%.",
+    "body": "Una luz para alguien especial. Una pieza para ti. Combina tus lámparas y jarrones favoritos y regala diseño esta Navidad.",
+    "cta": "Encuentra tus regalos",
+    "terms": "Hasta el 23 de diciembre. Descuento automático en lámparas y jarrones al llevar 2 o más piezas. Suplementos de bombilla excluidos. No acumulable a otros códigos.",
+    "badge": "−20% al llevar 2+",
+    "pdp": "Ahorra un 20% al llevar 2 o más lámparas o jarrones. Descuento automático en el carrito hasta el 23 de diciembre. No acumulable a otros códigos.",
+    "cart": "Navidad: ahorra un 20% al llevar 2 o más lámparas o jarrones. Los suplementos de bombilla no cuentan para la promoción. Hasta el 23 de diciembre; no acumulable."
+},
   "ossomosso_bf": {
     "up_to": "HASTA UN {{ rate }}%",
     "banner": "HASTA UN 30% DE DESCUENTO",
