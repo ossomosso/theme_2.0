@@ -1,27 +1,21 @@
 import json
-import urllib.request
-import http.cookiejar
-import urllib.error
+import subprocess
+import tempfile
 import time
+from pathlib import Path
 
-jar = http.cookiejar.CookieJar()
-opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
+cookie_file = tempfile.NamedTemporaryFile(prefix='osso-christmas-', delete=False).name
 
 def request(path, data=None):
-    body = json.dumps(data).encode() if data is not None else None
-    req = urllib.request.Request('https://ossomosso.com' + path, data=body, headers={
-        'Content-Type': 'application/json', 'Accept': 'application/json',
-        'User-Agent': 'Mozilla/5.0', 'Origin': 'https://ossomosso.com'
-    })
-    for attempt in range(4):
-        time.sleep(0.8)
-        try:
-            with opener.open(req, timeout=30) as response:
-                return json.load(response)
-        except urllib.error.HTTPError as error:
-            if error.code != 429 or attempt == 3:
-                raise
-            time.sleep(min(30, int(error.headers.get('Retry-After', '10'))))
+    time.sleep(1)
+    command = ['curl', '--silent', '--show-error', '--fail-with-body',
+               '--cookie', cookie_file, '--cookie-jar', cookie_file,
+               '--user-agent', 'Mozilla/5.0', '--header', 'Accept: application/json']
+    if data is not None:
+        command.extend(['--header', 'Content-Type: application/json', '--data', json.dumps(data)])
+    command.append('https://ossomosso.com' + path)
+    result = subprocess.run(command, capture_output=True, text=True, check=True)
+    return json.loads(result.stdout)
 
 lamp = 57603928588620
 portable = 59782137741644
@@ -59,3 +53,5 @@ finally:
         request('/cart/clear.js', {})
     except Exception:
         pass
+
+    Path(cookie_file).unlink(missing_ok=True)
