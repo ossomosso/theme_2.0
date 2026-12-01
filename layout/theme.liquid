@@ -30,6 +30,7 @@
     {% if settings.black_friday_enabled %}{{ 'ossomosso-black-friday.css' | asset_url | stylesheet_tag }}{% endif %}
     {%- capture christmas_active -%}{% render 'ossomosso-christmas-active' %}{%- endcapture -%}
     {% if christmas_active == '1' %}{{ 'ossomosso-christmas.css' | asset_url | stylesheet_tag }}{% endif %}
+    <meta name="osso-campaign-check" content="enabled={{ settings.christmas_enabled }};now={{ 'now' | date: '%s' }};end={{ settings.christmas_ends_at | date: '%s' }};state={{ christmas_active | escape }}">
     {%- render 'fonts' -%}
     {%- render 'scripts' -%}
     {%- render 'theme-styles-variables' -%}
