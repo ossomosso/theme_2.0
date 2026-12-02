@@ -2,6 +2,7 @@
 .osso-christmas-announcement a { display: block; padding: 11px 20px; color: inherit; text-decoration: none; font-size: 12px; font-weight: 500; line-height: 1.5; letter-spacing: .08em; }
 .osso-christmas-announcement a:focus-visible { outline: 2px solid currentColor; outline-offset: -5px; }
 .osso-hero--christmas .osso-hero__eyebrow, .osso-hero--christmas .osso-hero__title em { color: #984c52; }
+.osso-hero--christmas .osso-hero__title em { font-style: normal; }
 .osso-hero--christmas .osso-hero__title { font-size: clamp(52px, 5.5vw, 84px); margin-bottom: 22px; }
 .osso-christmas-offer { margin: 0 0 18px; font-family: var(--font-body--family); font-size: clamp(20px, 2vw, 27px); line-height: 1.3; color: #73363d; letter-spacing: -.025em; }
 .osso-hero--christmas .osso-hero__body { margin-bottom: 26px; }
