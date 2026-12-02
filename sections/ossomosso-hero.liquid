@@ -208,7 +208,6 @@
         <a href="{{ primary_button_url }}" class="osso-hero__btn-primary" style="--osso-button-face: {{ primary_button_color }}; --osso-button-ink: {{ primary_button_ink }};"><span>{{ primary_button_text | escape }}</span><span aria-hidden="true">{{ 'icon-arrow.svg' | inline_asset_content }}</span></a>
       {% endif %}
     </div>
-    {% if christmas_active == '1' %}<p class="osso-christmas-terms">{{ 'ossomosso_christmas.terms' | t }}</p>{% endif %}
     <p class="osso-hero__brand">{{ brand_intro | escape }}</p>
 
     {% if section.settings.scroll_text != blank and settings.black_friday_enabled == false and christmas_active != '1' %}<p class="osso-hero__scroll">{{ section.settings.scroll_text | escape }}</p>{% endif %}
