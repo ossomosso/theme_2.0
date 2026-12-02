@@ -24,7 +24,7 @@
   assign default_brand_intro = 'ossomosso_seo.brand_intro' | t
   assign brand_intro = section.settings.brand_intro | default: default_brand_intro
   if christmas_active == '1'
-    assign eyebrow = 'ossomosso_christmas.eyebrow' | t
+    assign eyebrow = ''
     assign title = 'ossomosso_christmas.title' | t
     assign title_emphasis = 'ossomosso_christmas.emphasis' | t
     assign body_text = 'ossomosso_christmas.body' | t
