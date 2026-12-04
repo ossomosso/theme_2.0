@@ -145,9 +145,16 @@
             "buy_buttons_eYQEYi": {
               "type": "buy-buttons",
               "settings": {
+                "add_to_cart_label": "",
                 "show_bulb_picker": true,
+                "bulb_heading": "",
+                "white_bulb_label": "",
+                "white_bulb_note": "",
+                "rgb_bulb_label": "",
                 "show_portable_card": true,
                 "portable_product_url": "shopify://products/brisa-portable-lamp",
+                "portable_heading": "",
+                "portable_link_label": "",
                 "stacking": false,
                 "show_pickup_availability": false,
                 "gift_card_form": true,
@@ -757,8 +764,8 @@
                       "name": "Brisa dimensions drawing",
                       "settings": {
                         "image": "shopify://shop_images/brisa-dimensions-264x227mm-v2.webp",
-                        "blend_white_background": true,
                         "link": "",
+                        "blend_white_background": true,
                         "image_ratio": "adapt",
                         "width": "fill",
                         "custom_width": 100,
@@ -785,6 +792,16 @@
                         "max_width": "normal",
                         "alignment": "center",
                         "type_preset": "rte",
+                        "font": "var(--font-body--family)",
+                        "font_size": "1rem",
+                        "line_height": "normal",
+                        "letter_spacing": "normal",
+                        "case": "none",
+                        "wrap": "pretty",
+                        "color": "var(--color-foreground)",
+                        "background": false,
+                        "background_color": "#00000026",
+                        "corner_radius": 0,
                         "padding-block-start": 0,
                         "padding-block-end": 16,
                         "padding-inline-start": 0,
@@ -1292,6 +1309,50 @@
         "background_color": "#f4f2ec",
         "text_color": "#2a241f"
       }
+    },
+    "17963812083f8cfa00": {
+      "type": "_blocks",
+      "blocks": {
+        "judge_me_reviews_review_widget_iAknzi": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "sample_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_iAknzi"
+      ],
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 12,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "color_scheme": "",
+        "background_media": "none",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
     }
   },
   "order": [
@@ -1299,6 +1360,7 @@
     "ossomosso_marquee",
     "ossomosso_product_story_en",
     "product_list_zR9Cym",
-    "ossomosso_product_faq"
+    "ossomosso_product_faq",
+    "17963812083f8cfa00"
   ]
 }
