@@ -144,6 +144,16 @@
             "buy_buttons_eYQEYi": {
               "type": "buy-buttons",
               "settings": {
+                "add_to_cart_label": "",
+                "show_bulb_picker": false,
+                "bulb_heading": "",
+                "white_bulb_label": "",
+                "white_bulb_note": "",
+                "rgb_bulb_label": "",
+                "show_portable_card": false,
+                "portable_product_url": "",
+                "portable_heading": "",
+                "portable_link_label": "",
                 "stacking": false,
                 "show_pickup_availability": false,
                 "gift_card_form": true,
@@ -201,6 +211,25 @@
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
                 "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "ossomosso_facts": {
+              "type": "ossomosso-product-facts",
+              "settings": {
+                "icon_1": "plant",
+                "title_1": "For dried flowers",
+                "text_1": "For fresh stems, use a watertight inner vessel.",
+                "icon_2": "map_pin",
+                "title_2": "Made in Madrid",
+                "text_2": "Designed and made locally.",
+                "icon_3": "3d-model",
+                "title_3": "3D-printed PLA",
+                "text_3": "A lightweight, layered texture.",
+                "icon_4": "return",
+                "title_4": "90-day returns",
+                "text_4": "See our returns policy for conditions.",
+                "faq_label": "Questions before you buy?"
               },
               "blocks": {}
             },
@@ -711,7 +740,21 @@
                         "width": "100%",
                         "max_width": "normal",
                         "alignment": "left",
-                        "type_preset": "rte"
+                        "type_preset": "rte",
+                        "font": "var(--font-body--family)",
+                        "font_size": "1rem",
+                        "line_height": "normal",
+                        "letter_spacing": "normal",
+                        "case": "none",
+                        "wrap": "pretty",
+                        "color": "var(--color-foreground)",
+                        "background": false,
+                        "background_color": "#00000026",
+                        "corner_radius": 0,
+                        "padding-block-start": 0,
+                        "padding-block-end": 0,
+                        "padding-inline-start": 0,
+                        "padding-inline-end": 0
                       },
                       "blocks": {}
                     }
@@ -725,6 +768,7 @@
                   "settings": {
                     "heading": "Shipping and returns",
                     "open_by_default": false,
+                    "lamp_only": false,
                     "icon": "none",
                     "width": 20
                   },
@@ -764,25 +808,6 @@
                 "accordion_row_VyFryh",
                 "accordion_row_aaFerA"
               ]
-            },
-            "ossomosso_facts": {
-              "type": "ossomosso-product-facts",
-              "settings": {
-                "icon_1": "plant",
-                "title_1": "For dried flowers",
-                "text_1": "For fresh stems, use a watertight inner vessel.",
-                "icon_2": "map_pin",
-                "title_2": "Made in Madrid",
-                "text_2": "Designed and made locally.",
-                "icon_3": "3d-model",
-                "title_3": "3D-printed PLA",
-                "text_3": "A lightweight, layered texture.",
-                "icon_4": "return",
-                "title_4": "90-day returns",
-                "text_4": "See our returns policy for conditions.",
-                "faq_label": "Questions before you buy?"
-              },
-              "blocks": {}
             }
           },
           "block_order": [
@@ -808,6 +833,101 @@
         "color_scheme": "",
         "padding-block-start": 0,
         "padding-block-end": 32
+      }
+    },
+    "ossomosso_marquee": {
+      "type": "ossomosso-marquee",
+      "settings": {
+        "marquee_items": "Original design\nMade in Madrid\n3D-printed PLA\nMade to order\n90-day returns",
+        "background_color": "#2a241f",
+        "text_color": "#ffffff",
+        "dot_color": "#af825d",
+        "speed": 26
+      }
+    },
+    "ossomosso_product_story_en": {
+      "type": "ossomosso-product-story",
+      "blocks": {
+        "details_mzHy3T": {
+          "type": "details",
+          "settings": {
+            "image_fit": "contain",
+            "image_background": "#efefef",
+            "eyebrow": "The idea behind Japandi",
+            "title": "A balance between natural and precise.",
+            "text": "<p>Japandi pairs a soft profile with a restrained arrangement. Choose a few dried stems, then surround the piece with wood, linen or other quiet textures.</p>",
+            "show_accordion": false,
+            "accordion_1_heading": "Product details",
+            "accordion_1_content": "<p>Decorative vase for dried stems and branches. Do not fill directly with water.</p>",
+            "accordion_2_heading": "Material and care",
+            "accordion_2_content": "<p>3D printed in PLA in Madrid. Wipe with a soft, dry cloth. Keep away from direct heat and abrasive cleaners.</p>",
+            "accordion_3_heading": "Shipping and returns",
+            "accordion_3_content": "<p>Made to order in Madrid. Check our <a href=\"/en/policies/shipping-policy\">shipping policy</a> for production and delivery information, and our <a href=\"/en/policies/refund-policy\">returns policy</a> for return conditions. <a href=\"/en/pages/contact\">Contact us</a> if you need a specific date.</p>",
+            "media_position": "left"
+          }
+        },
+        "highlight_daily": {
+          "type": "highlight",
+          "settings": {
+            "media": "shopify://shop_images/Ossomosso-Japandi-Editorial-Interior.webp",
+            "eyebrow": "Made for everyday life",
+            "title": "Texture you can see up close.",
+            "text": "The fine lines on Japandi come from 3D printing in PLA. Display it empty or with a restrained dried arrangement. For fresh flowers, use a watertight inner vessel inside the vase.",
+            "media_position": "right",
+            "image_zoom": 100
+          }
+        },
+        "tech_specs_cMwUTM": {
+          "type": "tech_specs",
+          "settings": {
+            "label": "The piece in detail",
+            "title": "Japandi — product details",
+            "spec_1_value": "PLA",
+            "spec_1_label": "Material",
+            "spec_2_value": "Madrid",
+            "spec_2_label": "Made in",
+            "spec_3_value": "3D",
+            "spec_3_label": "Process",
+            "spec_4_value": "To order",
+            "spec_4_label": "Production",
+            "spec_5_value": "Indoors",
+            "spec_5_label": "Use",
+            "spec_6_value": "Dry cloth",
+            "spec_6_label": "Cleaning",
+            "spec_7_value": "Inner vessel",
+            "spec_7_label": "Fresh flowers",
+            "spec_8_value": "Dried flowers",
+            "spec_8_label": "Arrangement"
+          }
+        },
+        "reviews_DTTrtr": {
+          "type": "reviews",
+          "settings": {
+            "note_1_icon": "map_pin",
+            "note_2_icon": "plant",
+            "note_3_icon": "check_box",
+            "label": "Styling and care",
+            "title": "Living with Japandi",
+            "rating_text": "",
+            "review_1_text": "Use a small number of dried stems and leave the arrangement open and light.",
+            "review_1_author": "Dried stems",
+            "review_2_text": "Combine Japandi with wood, linen or a plain ceramic object for a calm composition.",
+            "review_2_author": "Natural textures",
+            "review_3_text": "Wipe Japandi with a soft, dry cloth. Keep away from heat sources and avoid abrasive cleaners.",
+            "review_3_author": "Care"
+          }
+        }
+      },
+      "block_order": [
+        "details_mzHy3T",
+        "highlight_daily",
+        "tech_specs_cMwUTM",
+        "reviews_DTTrtr"
+      ],
+      "name": "Ossomosso - Product Story",
+      "settings": {
+        "color_scheme": "",
+        "image_radius": 20
       }
     },
     "product_list_zR9Cym": {
@@ -1047,110 +1167,8 @@
         "padding-block-end": 72
       }
     },
-    "ossomosso_product_story_en": {
-      "type": "ossomosso-product-story",
-      "blocks": {
-        "details_mzHy3T": {
-          "type": "details",
-          "settings": {
-            "eyebrow": "The idea behind Japandi",
-            "title": "A balance between natural and precise.",
-            "text": "<p>Japandi pairs a soft profile with a restrained arrangement. Choose a few dried stems, then surround the piece with wood, linen or other quiet textures.</p>",
-            "show_accordion": false,
-            "accordion_1_heading": "Product details",
-            "accordion_1_content": "<p>Decorative vase for dried stems and branches. Do not fill directly with water.</p>",
-            "accordion_2_heading": "Material and care",
-            "accordion_2_content": "<p>3D printed in PLA in Madrid. Wipe with a soft, dry cloth. Keep away from direct heat and abrasive cleaners.</p>",
-            "accordion_3_heading": "Shipping and returns",
-            "accordion_3_content": "<p>Made to order in Madrid. Check our <a href=\"/en/policies/shipping-policy\">shipping policy</a> for production and delivery information, and our <a href=\"/en/policies/refund-policy\">returns policy</a> for return conditions. <a href=\"/en/pages/contact\">Contact us</a> if you need a specific date.</p>",
-            "media_position": "left",
-            "image_fit": "contain"
-          }
-        },
-        "tech_specs_cMwUTM": {
-          "type": "tech_specs",
-          "settings": {
-            "label": "The piece in detail",
-            "title": "Japandi — product details",
-            "spec_1_value": "PLA",
-            "spec_1_label": "Material",
-            "spec_2_value": "Madrid",
-            "spec_2_label": "Made in",
-            "spec_3_value": "3D",
-            "spec_3_label": "Process",
-            "spec_4_value": "To order",
-            "spec_4_label": "Production",
-            "spec_5_value": "Indoors",
-            "spec_5_label": "Use",
-            "spec_6_value": "Dry cloth",
-            "spec_6_label": "Cleaning",
-            "spec_7_value": "Inner vessel",
-            "spec_7_label": "Fresh flowers",
-            "spec_8_value": "Dried flowers",
-            "spec_8_label": "Arrangement"
-          }
-        },
-        "reviews_DTTrtr": {
-          "type": "reviews",
-          "settings": {
-            "label": "Styling and care",
-            "title": "Living with Japandi",
-            "rating_text": "",
-            "review_1_author": "Dried stems",
-            "review_1_text": "Use a small number of dried stems and leave the arrangement open and light.",
-            "review_2_author": "Natural textures",
-            "review_2_text": "Combine Japandi with wood, linen or a plain ceramic object for a calm composition.",
-            "review_3_author": "Care",
-            "review_3_text": "Wipe Japandi with a soft, dry cloth. Keep away from heat sources and avoid abrasive cleaners."
-          },
-          "disabled": false
-        },
-        "highlight_daily": {
-          "type": "highlight",
-          "disabled": false,
-          "settings": {
-            "media": "shopify://shop_images/Ossomosso-Japandi-Editorial-Interior.webp",
-            "media_position": "right",
-            "image_zoom": 100,
-            "eyebrow": "Made for everyday life",
-            "title": "Texture you can see up close.",
-            "text": "The fine lines on Japandi come from 3D printing in PLA. Display it empty or with a restrained dried arrangement. For fresh flowers, use a watertight inner vessel inside the vase."
-          }
-        }
-      },
-      "block_order": [
-        "details_mzHy3T",
-        "highlight_daily",
-        "tech_specs_cMwUTM",
-        "reviews_DTTrtr"
-      ],
-      "name": "Ossomosso - Product Story",
-      "settings": {
-        "color_scheme": "",
-        "image_radius": 20
-      }
-    },
-    "ossomosso_marquee": {
-      "type": "ossomosso-marquee",
-      "settings": {
-        "marquee_items": "Original design\nMade in Madrid\n3D-printed PLA\nMade to order\n90-day returns",
-        "background_color": "#2a241f",
-        "text_color": "#ffffff",
-        "dot_color": "#af825d",
-        "speed": 26
-      }
-    },
     "ossomosso_product_faq": {
       "type": "ossomosso-product-faq",
-      "settings": {
-        "eyebrow": "Before you bring it home",
-        "heading": "Questions about Japandi.",
-        "intro": "<p>The practical side of Japandi: what is included, how to use it and how to care for it.</p>",
-        "contact_label": "Still have a question? Talk to us.",
-        "contact_url": "shopify://pages/contact",
-        "background_color": "#f4f2ec",
-        "text_color": "#2a241f"
-      },
       "blocks": {
         "question_1": {
           "type": "question",
@@ -1226,7 +1244,60 @@
         "question_6",
         "question_7",
         "question_8"
-      ]
+      ],
+      "settings": {
+        "eyebrow": "Before you bring it home",
+        "heading": "Questions about Japandi.",
+        "intro": "<p>The practical side of Japandi: what is included, how to use it and how to care for it.</p>",
+        "contact_label": "Still have a question? Talk to us.",
+        "contact_url": "shopify://pages/contact",
+        "background_color": "#f4f2ec",
+        "text_color": "#2a241f"
+      }
+    },
+    "1796381354c862e8d1": {
+      "type": "_blocks",
+      "blocks": {
+        "judge_me_reviews_review_widget_wfiyVQ": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "sample_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_wfiyVQ"
+      ],
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 12,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "color_scheme": "",
+        "background_media": "none",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
     }
   },
   "order": [
@@ -1234,6 +1305,7 @@
     "ossomosso_marquee",
     "ossomosso_product_story_en",
     "product_list_zR9Cym",
-    "ossomosso_product_faq"
+    "ossomosso_product_faq",
+    "1796381354c862e8d1"
   ]
 }
