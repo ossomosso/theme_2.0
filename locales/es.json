@@ -505,17 +505,12 @@
     "brand_intro": "Ossomosso. Lámparas y jarrones de diseño, impresos en 3D para tu hogar."
 },
   "ossomosso_christmas": {
-    "banner": "COMPRA 2 O MÁS Y AHORRA UN 20%",
+    "banner": "IDEAS PARA REGALAR ESTA NAVIDAD",
     "eyebrow": "REGALOS QUE SE QUEDAN",
     "title": "Una Navidad",
     "emphasis": "con diseño.",
-    "offer": "Compra 2 o más y ahorra un 20%.",
     "body": "Una luz para alguien especial. Una pieza para ti. Combina tus lámparas y jarrones favoritos y regala diseño esta Navidad.",
-    "cta": "Encuentra tus regalos",
-    "terms": "Hasta el 23 de diciembre. Descuento automático en lámparas y jarrones al llevar 2 o más piezas. No acumulable a otros códigos.",
-    "badge": "−20% al llevar 2+",
-    "pdp": "Ahorra un 20% al llevar 2 o más lámparas o jarrones. Descuento automático en el carrito hasta el 23 de diciembre. No acumulable a otros códigos.",
-    "cart": "Navidad: ahorra un 20% al llevar 2 o más lámparas o jarrones. Hasta el 23 de diciembre; no acumulable."
+    "cta": "Encuentra tus regalos"
 },
   "ossomosso_bf": {
     "up_to": "HASTA UN {{ rate }}%",

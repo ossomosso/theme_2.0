@@ -13,18 +13,18 @@
       {
         "type": "checkbox",
         "id": "christmas_enabled",
-        "label": "Show Christmas campaign",
+        "label": "Show Christmas storefront design",
         "default": false
       },
       {
         "type": "text",
         "id": "christmas_ends_at",
-        "label": "Campaign end (ISO 8601, including timezone)",
+        "label": "Design end (ISO 8601, including timezone)",
         "default": "2026-12-24T00:00:00+01:00"
       },
       {
         "type": "paragraph",
-        "content": "The storefront campaign and native Shopify discount both end at midnight after December 23, Madrid time. If you end the campaign early, also deactivate the Christmas automatic discount in Shopify > Discounts."
+        "content": "This setting controls the seasonal storefront design and does not create or change discounts."
       }
     ]
   },
