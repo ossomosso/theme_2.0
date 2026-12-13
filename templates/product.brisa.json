@@ -146,7 +146,7 @@
               "type": "buy-buttons",
               "settings": {
                 "add_to_cart_label": "",
-                "show_bulb_picker": true,
+                "show_bulb_picker": false,
                 "bulb_heading": "",
                 "white_bulb_label": "",
                 "white_bulb_note": "",
