@@ -23,7 +23,6 @@ class ProductPrice extends Component {
     if (!closestSection) return;
     closestSection.addEventListener(ThemeEvents.variantUpdate, this.updatePrice);
     if (this.nextElementSibling?.matches('.osso-product-newsletter')) {
-      closestSection.addEventListener('change', this.updateWelcomePrice);
       this.updateWelcomePrice();
     }
   }
@@ -33,7 +32,6 @@ class ProductPrice extends Component {
     const closestSection = this.closest('.shopify-section, dialog');
     if (!closestSection) return;
     closestSection.removeEventListener(ThemeEvents.variantUpdate, this.updatePrice);
-    closestSection.removeEventListener('change', this.updateWelcomePrice);
   }
 
   updateWelcomePrice = () => {
@@ -41,10 +39,7 @@ class ProductPrice extends Component {
     const prices = this.querySelector('[data-welcome-price]');
     if (!(prices instanceof HTMLElement) || !welcomePrice) return;
 
-    const rgbSelected = this.closest('.product-details')?.querySelector(
-      '.osso-bulb-options input[value]:not([value=""]):checked'
-    );
-    const amount = (rgbSelected && prices.dataset.welcomeRgbPrice) || prices.dataset.welcomePrice;
+    const amount = prices.dataset.welcomePrice;
     if (amount) welcomePrice.textContent = amount;
   };
 
