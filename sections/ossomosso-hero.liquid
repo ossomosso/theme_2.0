@@ -197,7 +197,6 @@
       </h1>
     {% endif %}
 
-    {% if christmas_active == '1' %}<p class="osso-christmas-offer">{{ 'ossomosso_christmas.offer' | t }}</p>{% endif %}
     {% if settings.black_friday_enabled %}<p class="osso-bf-hero-offer">{{ 'ossomosso_bf.hero_offer' | t }}</p>{% endif %}
     {% if body_text != blank %}
       <p class="osso-hero__body">{{ body_text | escape }}</p>
