@@ -145,7 +145,7 @@
               "type": "buy-buttons",
               "settings": {
                 "add_to_cart_label": "",
-                "show_bulb_picker": true,
+                "show_bulb_picker": false,
                 "bulb_heading": "",
                 "white_bulb_label": "",
                 "white_bulb_note": "",
@@ -875,6 +875,10 @@
           ]
         }
       },
+      "custom_css": [
+        "h2 {font-size: 32px;}",
+        ".osso-rgb-price {display: none;}"
+      ],
       "settings": {
         "content_width": "content-center-aligned",
         "desktop_media_position": "left",
@@ -1198,6 +1202,10 @@
           ]
         }
       },
+      "custom_css": [
+        "h2 {font-size: 32px;}",
+        " .osso-rgb-price {display: none; }"
+      ],
       "name": "Featured collection",
       "settings": {
         "collection": "all",
