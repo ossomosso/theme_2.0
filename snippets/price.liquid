@@ -5,7 +5,6 @@
   @param {product} product_resource - The product to render
   @param {variant} [variant_resource] - A specific variant to render
   @param {boolean} [show_campaign_badge] - Show the exact discount next to the main product price
-  @param {boolean} [show_bulb_upgrade] - Whether to show the selected RGB upgrade total
   @param {boolean} [show_newsletter_offer] - Expose the variant welcome prices for the main PDP
   @param {boolean} [show_unit_price] - Whether to show the unit price
   @param {boolean} [show_sale_price_first] - Whether to show the sale price first
@@ -72,37 +71,11 @@
     assign use_currency = true
   endif
 
-  if show_bulb_upgrade and request.page_type == 'product'
-    assign bulb_template = false
-    if template.suffix == 'brisa' and product_resource.handle == 'lampara-brisa'
-      assign bulb_template = true
-    elsif template.suffix == 'grasshopper' and product_resource.handle == 'grasshoper-lamp'
-      assign bulb_template = true
-    elsif template.suffix == 'tulipa' and product_resource.handle == 'lampara-tulip'
-      assign bulb_template = true
-    elsif template.suffix == 'champi' and product_resource.handle == 'lampara-champi'
-      assign bulb_template = true
-    endif
-    if bulb_template and product_resource.id == product.id
-      assign upgrade = all_products['rgb-bulb-upgrade'].selected_or_first_available_variant
-      if upgrade.available and price != blank
-        assign rgb_total = price | plus: upgrade.price
-      endif
-    endif
-  endif
-
   if show_newsletter_offer
     assign welcome_price = price | times: 0.9 | round
     capture welcome_price_label
       render 'ossomosso-welcome-price', amount: welcome_price
     endcapture
-    if rgb_total
-      assign welcome_upgrade = upgrade.price | times: 0.9 | round
-      assign welcome_rgb_price = welcome_price | plus: welcome_upgrade
-      capture welcome_rgb_price_label
-        render 'ossomosso-welcome-price', amount: welcome_rgb_price
-      endcapture
-    endif
   endif
 
   # Format all prices
@@ -120,15 +93,7 @@
   endcapture
 -%}
 
-<div ref="priceContainer"{% if show_newsletter_offer %} data-welcome-price="{{ welcome_price_label | escape }}"{% if welcome_rgb_price %} data-welcome-rgb-price="{{ welcome_rgb_price_label | escape }}"{% endif %}{% endif %}>
-  {% if rgb_total %}
-    <span class="osso-rgb-price">
-      <span class="price">{% render 'format-price', price: rgb_total %}</span>
-      {% if bf_rate > 0 %}<s class="compare-at-price">{% assign regular_rgb_total = selected_variant.price | plus: upgrade.price %}{% render 'format-price', price: regular_rgb_total %}</s>{% endif %}
-      {% if bf_rate > 0 and show_campaign_badge %}<span class="osso-bf-price-badge">−{{ bf_rate }}%</span>{% endif %}
-    </span>
-    <div class="osso-standard-price">
-  {% endif %}
+<div ref="priceContainer"{% if show_newsletter_offer %} data-welcome-price="{{ welcome_price_label | escape }}"{% endif %}>
   {% if has_volume_pricing %}
     {% comment %} Volume pricing display {% endcomment %}
     {% if show_compare_price %}
@@ -190,9 +155,6 @@
     -%}
     {% render 'unit-price', price: unit_price, measurement: selected_variant.unit_price_measurement %}
   {%- endif -%}
-  {% if rgb_total %}
-    </div>
-  {% endif %}
 </div>
 {%- if has_volume_pricing -%}
   <small

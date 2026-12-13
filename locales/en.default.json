@@ -507,11 +507,7 @@
     "extra_details": "More project details (optional)",
     "company_optional": "Company or brand (optional)"
   },
-  "ossomosso_bulb": {
-    "choose": "Bulb type",
-    "white": "White bulb",
-    "included": "Included",
-    "rgb": "Smart colour bulb",
+  "ossomosso_portable": {
     "portable": "Cordless with rechargeable battery",
     "view_portable": "View {{ title }}"
   },
@@ -528,10 +524,10 @@
     "offer": "Buy any 2+, save 20%.",
     "body": "A little light for someone special. A piece for you. Mix your favourite lamps and vases and give thoughtful design this Christmas.",
     "cta": "Find your gifts",
-    "terms": "Until December 23. Automatically applied to lamps and vases when you buy 2 or more pieces. Bulb upgrades excluded. Cannot be combined with other codes.",
+    "terms": "Until December 23. Automatically applied to lamps and vases when you buy 2 or more pieces. Cannot be combined with other codes.",
     "badge": "20% OFF WITH 2+",
     "pdp": "Save 20% when you buy 2 or more lamps or vases. Automatically applied in your cart until December 23. Cannot be combined with other codes.",
-    "cart": "Christmas: save 20% when you buy 2 or more lamps or vases. Bulb upgrades do not count towards the offer. Until December 23; cannot be combined."
+    "cart": "Christmas: save 20% when you buy 2 or more lamps or vases. Until December 23; cannot be combined."
 },
   "ossomosso_bf": {
     "up_to": "UP TO {{ rate }}%",
@@ -546,7 +542,7 @@
     "tier_30": "Green & white corded lamps",
     "tier_20": "Other corded lamp colours",
     "tier_15": "Vases",
-    "exclusions": "Battery lamps and bulb upgrades excluded. Automatically applied in your cart. Cannot be combined with discount codes.",
+    "exclusions": "Battery lamps excluded. Automatically applied in your cart. Cannot be combined with discount codes.",
     "automatic": "Black Friday · automatically applied in your cart.",
     "newsletter_heading_html": "<h2>New pieces.<br><em>Before anyone else.</em></h2>",
     "newsletter_body_html": "<p>Studio news, new colours and small collections. Stay in the loop.</p>",

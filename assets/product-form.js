@@ -198,7 +198,7 @@ class ProductFormComponent extends Component {
   /** @type {boolean} */
   #variantChangeInProgress = false;
 
-  /** @type {Array<{variantId: string, quantity: number, bulbUpgradeId?: number}>} */
+  /** @type {Array<{variantId: string, quantity: number}>} */
   #addToCartQueue = [];
 
   connectedCallback() {
@@ -284,21 +284,19 @@ class ProductFormComponent extends Component {
   handleSubmit(event) {
     event.preventDefault();
 
-    const bulbUpgradeId = Number(this.querySelector('input[name="osso_bulb"]:checked')?.getAttribute('value')) || undefined;
-
     if (this.#variantChangeInProgress) {
       const intendedVariantId = this.#getIntendedVariantId();
       const quantity = this.#getQuantity();
 
       if (intendedVariantId) {
-        this.#addToCartQueue.push({ variantId: intendedVariantId, quantity, bulbUpgradeId });
+        this.#addToCartQueue.push({ variantId: intendedVariantId, quantity });
       }
 
       this.refs.addToCartButtonContainer?.animateAddToCart?.();
       return;
     }
 
-    this.#processAddToCart(undefined, undefined, event, bulbUpgradeId);
+    this.#processAddToCart(undefined, undefined, event);
   }
 
   /** @returns {string | undefined} */
@@ -315,9 +313,8 @@ class ProductFormComponent extends Component {
    * @param {string} [overrideVariantId]
    * @param {number} [overrideQuantity]
    * @param {Event} [event]
-   * @param {number} [bulbUpgradeId]
    */
-  #processAddToCart(overrideVariantId, overrideQuantity, event, bulbUpgradeId) {
+  #processAddToCart(overrideVariantId, overrideQuantity, event) {
     const { addToCartTextError } = this.refs;
 
     if (this.#timeout) clearTimeout(this.#timeout);
@@ -395,28 +392,10 @@ class ProductFormComponent extends Component {
     });
     const sections = cartItemComponentsSectionIds.join(',');
     formData.set('sections', sections);
-    const id = Number(formData.get('id'));
-    const quantity = Number(formData.get('quantity')) || Number(this.dataset.quantityDefault) || 1;
-
-    const fetchCfg = bulbUpgradeId
-      ? fetchConfig('json', {
-          body: JSON.stringify({
-            items: [
-              { id, quantity, properties: { _bulb: 'RGB' } },
-              { id: bulbUpgradeId, quantity, parent_id: id },
-            ],
-            sections,
-            sections_url: window.location.pathname,
-          }),
-        })
-      : fetchConfig('javascript', { body: formData });
-
+    const fetchCfg = fetchConfig('javascript', { body: formData });
     fetch(Theme.routes.cart_add_url, {
       ...fetchCfg,
-      headers: {
-        ...fetchCfg.headers,
-        Accept: bulbUpgradeId ? 'application/json' : 'text/html',
-      },
+      headers: { ...fetchCfg.headers, Accept: 'text/html' },
     })
       .then((response) => response.json())
       .then(async (response) => {
@@ -670,13 +649,7 @@ class ProductFormComponent extends Component {
     if (this.#addToCartQueue.length > 0) {
       const queuedItems = [...this.#addToCartQueue];
       this.#addToCartQueue = [];
-      const standardItems = queuedItems.filter((item) => !item.bulbUpgradeId);
-      this.#processBatchAddToCart(standardItems);
-      for (const item of queuedItems) {
-        if (item.bulbUpgradeId) {
-          this.#processAddToCart(item.variantId, item.quantity, undefined, item.bulbUpgradeId);
-        }
-      }
+      this.#processBatchAddToCart(queuedItems);
     }
 
     const { addToCartButtonContainer: currentAddToCartButtonContainer, acceleratedCheckoutButtonContainer } = this.refs;

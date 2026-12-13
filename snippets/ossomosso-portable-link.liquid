@@ -1,0 +1,17 @@
+{%- if portable != blank -%}
+  {%- liquid
+    assign heading = 'ossomosso_portable.portable' | t
+    assign link_label = 'ossomosso_portable.view_portable' | t: title: portable.title
+    assign card_image = options.portable_image | default: portable.featured_image
+  -%}
+  <a class="osso-portable-link" href="{{ portable.url }}">
+    {%- if card_image -%}
+      {{ card_image | image_url: width: 192, height: 192, crop: 'center' | image_tag: widths: '64, 128, 192', sizes: '64px', width: 64, height: 64, alt: '', loading: 'lazy' }}
+    {%- endif -%}
+    <span>
+      <strong>{{ options.portable_heading | default: heading | escape }}</strong>
+      <small>{{ options.portable_link_label | default: link_label | escape }}</small>
+    </span>
+    <span class="osso-portable-link__arrow" aria-hidden="true">↗</span>
+  </a>
+{%- endif -%}

@@ -145,11 +145,6 @@
               "type": "buy-buttons",
               "settings": {
                 "add_to_cart_label": "",
-                "show_bulb_picker": false,
-                "bulb_heading": "",
-                "white_bulb_label": "",
-                "white_bulb_note": "",
-                "rgb_bulb_label": "",
                 "show_portable_card": false,
                 "portable_product_url": "",
                 "portable_heading": "",
@@ -876,8 +871,7 @@
         }
       },
       "custom_css": [
-        "h2 {font-size: 32px;}",
-        ".osso-rgb-price {display: none;}"
+        "h2 {font-size: 32px;}"
       ],
       "settings": {
         "content_width": "content-center-aligned",
@@ -1203,8 +1197,7 @@
         }
       },
       "custom_css": [
-        "h2 {font-size: 32px;}",
-        " .osso-rgb-price {display: none; }"
+        "h2 {font-size: 32px;}"
       ],
       "name": "Featured collection",
       "settings": {
