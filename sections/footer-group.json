@@ -150,10 +150,18 @@
             "case": "none"
           },
           "blocks": {}
+        },
+        "osso_social": {
+          "type": "social-links",
+          "settings": {
+            "instagram_url": "https://www.instagram.com/ossomosso.design/",
+            "pinterest_url": "https://www.pinterest.com/ossomossodesign/"
+          }
         }
       },
       "block_order": [
         "text_9NkQUA",
+        "osso_social",
         "copyright"
       ],
       "settings": {

@@ -66,7 +66,8 @@ class StickyAddToCartComponent extends Component {
   #currentQuantity = 1;
 
   /** @type {boolean} */
-  #hiddenByBottom = false;
+  #buyButtonsBlock = null;
+  #footerInView = false;
 
   connectedCallback() {
     super.connectedCallback();
@@ -109,53 +110,25 @@ class StickyAddToCartComponent extends Component {
     const footer = document.querySelector('footer') ?? document.querySelector('[class*="footer-group"]');
     if (!footer) return;
 
-    // Observer for buy buttons visibility
-    this.#buyButtonsIntersectionObserver = new IntersectionObserver((entries) => {
-      const [entry] = entries;
+    this.#buyButtonsBlock = buyButtonsBlock;
+    this.#buyButtonsIntersectionObserver = new IntersectionObserver(() => this.#updateStickyBar());
+    this.#mainBottomObserver = new IntersectionObserver((entries) => {
+      const entry = entries[entries.length - 1];
       if (!entry) return;
-
-      // Only show sticky bar if buy buttons have been scrolled past (above viewport)
-      if (!entry.isIntersecting && !this.#isStuck) {
-        // Check if the element is above the viewport (scrolled past) or below (not yet reached)
-        const rect = entry.target.getBoundingClientRect();
-        if (rect.bottom < 0 || rect.top < 0) {
-          // Element is above viewport - show sticky bar
-          this.#showStickyBar();
-        }
-        // If rect.top >= 0, element is below viewport - don't show sticky bar yet
-      } else if (entry.isIntersecting && this.#isStuck) {
-        this.#hiddenByBottom = false;
-        this.#hideStickyBar();
-      }
-    });
-
-    // Observer for footer visibility - hides sticky bar at page bottom
-    this.#mainBottomObserver = new IntersectionObserver(
-      (entries) => {
-        const [entry] = entries;
-        if (!entry) return;
-
-        if (entry.isIntersecting && this.#isStuck) {
-          this.#hiddenByBottom = true;
-          this.#hideStickyBar();
-        } else if (!entry.isIntersecting && this.#hiddenByBottom) {
-          // Footer out of view - check if we should show sticky bar again
-          const rect = buyButtonsBlock.getBoundingClientRect();
-          // Only show if buy buttons are above the viewport (scrolled past)
-          if (rect.bottom < 0 || rect.top < 0) {
-            this.#hiddenByBottom = false;
-            this.#showStickyBar();
-          }
-        }
-      },
-      {
-        rootMargin: '200px 0px 0px 0px',
-      }
-    );
-
+      this.#footerInView = entry.isIntersecting;
+      this.#updateStickyBar();
+    }, { rootMargin: '200px 0px 0px 0px' });
     this.#buyButtonsIntersectionObserver.observe(buyButtonsBlock);
     this.#mainBottomObserver.observe(footer);
     this.#targetAddToCartButton = productForm.querySelector('[ref="addToCartButton"]');
+  }
+
+  #updateStickyBar() {
+    const bottom = this.#buyButtonsBlock?.getBoundingClientRect().bottom ?? 0;
+    const show = bottom < 0 && !this.#footerInView;
+    if (show === this.#isStuck) return;
+    if (show) this.#showStickyBar();
+    else this.#hideStickyBar();
   }
 
   // Public action handlers

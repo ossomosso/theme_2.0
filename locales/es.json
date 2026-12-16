@@ -530,6 +530,14 @@
     "newsletter_heading_html": "<h2>Nuevas piezas.<br><em>Antes que nadie.</em></h2>",
     "newsletter_body_html": "<p>Novedades del estudio, nuevos colores y pequeñas colecciones. Sé el primero en enterarte.</p>",
     "subscribe": "Suscribirme"
+  },
+  "ossomosso_catalog": {
+    "battery": "Batería",
+    "corded": "Cable",
+    "vases": "Jarrones",
+    "shop": "Compra por colección",
+    "view": "Ver colección",
+    "from": "Desde",
+    "shipping": "Envío gratis en España desde 69 €"
   }
-
 }

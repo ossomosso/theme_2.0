@@ -1,0 +1,12 @@
+{% liquid
+  case group.handle
+    when 'portable-lamps'
+      echo 'ossomosso_catalog.battery' | t | escape
+    when 'lamparas'
+      echo 'ossomosso_catalog.corded' | t | escape
+    when 'jarrones'
+      echo 'ossomosso_catalog.vases' | t | escape
+    else
+      echo group.title | escape
+  endcase
+%}

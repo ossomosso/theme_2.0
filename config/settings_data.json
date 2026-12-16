@@ -390,8 +390,48 @@
           "selected_variant_hover_text_color": "#fdfaf5",
           "selected_variant_hover_border_color": "#3a3430"
         }
+      },
+      "scheme-ossomosso-announcement": {
+        "settings": {
+          "background": "#984C52",
+          "foreground_heading": "#FFFAF6",
+          "foreground": "#FFFAF6",
+          "primary": "#FFFAF6",
+          "primary_hover": "#FFFAF6",
+          "border": "#984C52",
+          "shadow": "#000000",
+          "primary_button_background": "#c47b5a",
+          "primary_button_text": "#fdfaf5",
+          "primary_button_border": "#c47b5a",
+          "primary_button_hover_background": "#9b5b3c",
+          "primary_button_hover_text": "#fdfaf5",
+          "primary_button_hover_border": "#9b5b3c",
+          "secondary_button_background": "#000000",
+          "secondary_button_text": "#fdfaf5",
+          "secondary_button_border": "#3a3430",
+          "secondary_button_hover_background": "#1a1a1a",
+          "secondary_button_hover_text": "#fdfaf5",
+          "secondary_button_hover_border": "#3a3430",
+          "input_background": "#1a1a1a",
+          "input_text_color": "#fdfaf5",
+          "input_border_color": "#3a3430",
+          "input_hover_background": "#2a2a2a",
+          "variant_background_color": "#1a1a1a",
+          "variant_text_color": "#fdfaf5",
+          "variant_border_color": "#3a3430",
+          "variant_hover_background_color": "#2a2a2a",
+          "variant_hover_text_color": "#fdfaf5",
+          "variant_hover_border_color": "#3a3430",
+          "selected_variant_background_color": "#c47b5a",
+          "selected_variant_text_color": "#fdfaf5",
+          "selected_variant_border_color": "#c47b5a",
+          "selected_variant_hover_background_color": "#9b5b3c",
+          "selected_variant_hover_text_color": "#fdfaf5",
+          "selected_variant_hover_border_color": "#9b5b3c"
+        }
       }
-    }
+    },
+    "show_accelerated_checkout_buttons": false
   },
   "presets": {
     "Tinker": {

@@ -542,6 +542,14 @@
     "newsletter_heading_html": "<h2>New pieces.<br><em>Before anyone else.</em></h2>",
     "newsletter_body_html": "<p>Studio news, new colours and small collections. Stay in the loop.</p>",
     "subscribe": "Subscribe"
+  },
+  "ossomosso_catalog": {
+    "battery": "Battery",
+    "corded": "Corded",
+    "vases": "Vases",
+    "shop": "Shop by collection",
+    "view": "View collection",
+    "from": "From",
+    "shipping": "Free shipping in Spain on orders from €69"
   }
-
 }
