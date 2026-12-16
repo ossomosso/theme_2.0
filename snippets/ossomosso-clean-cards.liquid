@@ -8,9 +8,40 @@
     assign card_image_widths = '200, 320, 480, 640, 900, 1200'
   endif
 %}
+{% comment %}
+  Spread each model's variants across its collection. Sort by their relative positions,
+  then put the shorter series first on ties; keep the collection's product order as
+  the final tiebreaker. The keys carry indices, so each card still uses its own data.
+{% endcomment %}
+{% assign card_products = source.products | slice: 0, count %}
+{%- capture card_sort_keys -%}
+  {%- for item in card_products -%}
+    {%- assign product_slot = forloop.index0 | prepend: '00' | slice: -2, 2 -%}
+    {%- assign variant_total = item.variants.size -%}
+    {%- assign total_key = variant_total | prepend: '0000' | slice: -4, 4 -%}
+    {%- assign spacing = variant_total | plus: 1 -%}
+    {%- for variant in item.variants -%}
+      {%- assign position = forloop.index | times: 100000 | divided_by: spacing | prepend: '000000' | slice: -6, 6 -%}
+      {{- position -}}:{{- total_key -}}:{{- product_slot -}}:{{- forloop.index0 -}},
+    {%- endfor -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{% assign ordered_cards = card_sort_keys | split: ',' | sort %}
+{% assign card_batches = ordered_cards.size | plus: 49 | divided_by: 50 %}
 <ul class="osso-cat__grid" role="list">
-  {% for item in source.products limit: count %}
-    {% for variant in item.variants %}
+  {% for batch in (1..card_batches) %}
+    {% assign batch_offset = forloop.index0 | times: 50 %}
+    {% for card_key in ordered_cards offset: batch_offset limit: 50 %}
+      {% liquid
+        if card_key == blank
+          continue
+        endif
+        assign card_slots = card_key | split: ':'
+        assign product_slot = card_slots[2] | plus: 0
+        assign variant_slot = card_slots[3] | plus: 0
+        assign item = card_products[product_slot]
+        assign variant = item.variants[variant_slot]
+      %}
       {% liquid
         assign photo = variant.featured_media.preview_image | default: variant.featured_image | default: item.featured_image
         assign card_url = variant.url | default: item.url
