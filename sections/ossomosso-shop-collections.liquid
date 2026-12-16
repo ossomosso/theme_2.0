@@ -92,7 +92,34 @@
 {% endstyle %}
 <script>
 (() => {
+function mixOssoVariants(root) {
+  for (const grid of root.querySelectorAll('.osso-cat__grid')) {
+    if (grid.closest('.osso-cat') !== root) continue;
+    const cards = Array.from(grid.children);
+    if (cards.length < 2 || cards.some(card => !card.dataset.ossoModel)) continue;
+    const groups = new Map();
+    const ranked = cards.map((card, index) => {
+      const model = card.dataset.ossoModel;
+      if (!groups.has(model)) groups.set(model, { size: 0, index });
+      const group = groups.get(model);
+      return { card, group, position: ++group.size };
+    });
+
+    // Spread each model evenly across its own grid without changing its variant order.
+    ranked.sort((a, b) =>
+      a.position * (b.group.size + 1) - b.position * (a.group.size + 1) ||
+      a.group.size - b.group.size ||
+      a.group.index - b.group.index
+    );
+    if (ranked.some(({ card }, index) => cards[index] !== card)) {
+      grid.append(...ranked.map(({ card }) => card));
+    }
+  }
+}
+
 function mountOssoCatalog(root) {
+  mixOssoVariants(root);
+  if (!root.hasAttribute('data-osso-home')) return;
   if (root.dataset.ossoReady) return;
   const tabs = Array.from(root.querySelectorAll('[data-osso-tab]'));
   const panels = Array.from(root.querySelectorAll('[data-osso-panel]'));
@@ -114,8 +141,11 @@ function mountOssoCatalog(root) {
   });
   select(tabs[0].dataset.ossoTab);
 }
-document.querySelectorAll('[data-osso-home]').forEach(mountOssoCatalog);
-document.addEventListener('shopify:section:load', event => event.target.querySelectorAll('[data-osso-home]').forEach(mountOssoCatalog));
+document.querySelectorAll('.osso-cat').forEach(mountOssoCatalog);
+document.addEventListener('shopify:section:load', event => {
+  if (event.target.matches?.('.osso-cat')) mountOssoCatalog(event.target);
+  event.target.querySelectorAll('.osso-cat').forEach(mountOssoCatalog);
+});
 })();
 </script>
 {% schema %}

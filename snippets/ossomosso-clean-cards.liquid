@@ -64,7 +64,7 @@
         endif
       %}
       {%- capture bg -%}{%- render 'ossomosso-photo-background', filename: photo_name -%}{%- endcapture -%}
-      <li>
+      <li data-osso-model="{{ item.id }}">
         <a class="osso-cat__card"{% if bg != blank %} style="--osso-card-bg: {{ bg | strip }};"{% endif %} href="{{ card_url }}">
           <div class="osso-cat__photo">
             {% if photo %}
