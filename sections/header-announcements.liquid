@@ -46,30 +46,33 @@
   #header-group:has(.ossomosso-announcement):has(> .header-section > #header-component) {
     --osso-announcement-gap: 6px;
     --osso-announcement-radius: 7px;
+    --osso-announcement-cove-depth: var(--osso-announcement-gap);
   }
 
   #header-group:has(.announcement-bar.ossomosso-announcement) > .header-section:has(> #header-component) {
     margin-block-start: var(--osso-announcement-gap);
   }
 
-  /* The cove connects the two edges; the gap stays transparent across the center. */
+  /* On small screens the cove meets the viewport edge before the navbar can cover it. */
   #header-group:has(> .header-section > #header-component) .ossomosso-announcement::after {
     content: '';
     position: absolute;
     inset-inline: 0;
     inset-block-start: 100%;
-    block-size: calc(var(--osso-announcement-gap) + var(--osso-announcement-radius));
+    block-size: var(--osso-announcement-cove-depth);
     z-index: 1;
     pointer-events: none;
     background:
-      radial-gradient(ellipse var(--osso-announcement-radius) calc(var(--osso-announcement-gap) + var(--osso-announcement-radius)) at bottom right, transparent 98%, var(--color-background) 100%) left / var(--osso-announcement-radius) 100% no-repeat,
-      radial-gradient(ellipse var(--osso-announcement-radius) calc(var(--osso-announcement-gap) + var(--osso-announcement-radius)) at bottom left, transparent 98%, var(--color-background) 100%) right / var(--osso-announcement-radius) 100% no-repeat;
+      radial-gradient(ellipse var(--osso-announcement-radius) var(--osso-announcement-cove-depth) at bottom right, transparent 98%, var(--color-background) 100%) left / var(--osso-announcement-radius) 100% no-repeat,
+      radial-gradient(ellipse var(--osso-announcement-radius) var(--osso-announcement-cove-depth) at bottom left, transparent 98%, var(--color-background) 100%) right / var(--osso-announcement-radius) 100% no-repeat,
+      linear-gradient(rgb(38 18 21 / 10%), transparent) top / 100% 4px no-repeat;
   }
 
   @media (min-width: 901px) {
     #header-group:has(.ossomosso-announcement):has(> .header-section > #header-component) {
       --osso-announcement-gap: 14px;
       --osso-announcement-radius: 18px;
+      --osso-announcement-cove-depth: calc(var(--osso-announcement-gap) + var(--osso-announcement-radius));
     }
   }
 
