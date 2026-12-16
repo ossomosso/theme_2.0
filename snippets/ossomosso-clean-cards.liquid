@@ -15,6 +15,53 @@
         assign photo = variant.featured_media.preview_image | default: variant.featured_image | default: item.featured_image
         assign card_url = variant.url | default: item.url
         assign photo_name = photo.src | split: '/' | last | split: '?' | first
+        assign hover_photo = nil
+        if request.page_type == 'collection' and settings.show_second_image_on_hover and photo
+          assign best_hover_score = 0
+          assign color_key = variant.title | handleize
+
+          for candidate in item.media
+            if candidate.media_type != 'image' or candidate.preview_image.id == photo.id or candidate.preview_image.src == photo.src
+              continue
+            endif
+            assign candidate_name = candidate.preview_image.src | split: '/' | last | split: '?' | first | downcase
+            if candidate_name contains 'packaging' or candidate_name contains 'principal' or candidate_name contains '-alineada' or candidate_name contains '-2400x3000-v' or candidate_name == 'brisa_ossomosso_base-azul-257.webp' or candidate_name contains 'retocada-transparente'
+              continue
+            endif
+
+            assign description = candidate.alt | default: '' | downcase | strip
+            assign color_prefix = description | slice: 0, 7
+            assign common_prefix = description | slice: 0, 8
+            assign score = 0
+            if color_prefix == '[color:'
+              assign candidate_color = description | remove_first: '[color:' | split: ']' | first | strip | handleize
+              if candidate_color == color_key
+                assign score = 40
+              endif
+            elsif item.has_only_default_variant or common_prefix == '[common]'
+              assign score = 20
+            endif
+
+            if item.handle == 'brisa-portable-lamp'
+              if candidate_name contains 'brisa-portable-galeria-' or candidate_name contains 'capturadepantalla2026-10-29alas16.57.08'
+                assign score = 30
+              elsif common_prefix == '[common]'
+                assign score = 0
+              endif
+            endif
+
+            if score == 0
+              continue
+            endif
+            if candidate_name contains 'encendida' or candidate_name contains 'ambiente' or candidate_name contains 'editorial' or candidate_name contains 'habitacion' or candidate_name contains 'mano'
+              assign score = score | plus: 5
+            endif
+            if score > best_hover_score
+              assign best_hover_score = score
+              assign hover_photo = candidate.preview_image
+            endif
+          endfor
+        endif
       %}
       {%- capture bg -%}{%- render 'ossomosso-photo-background', filename: photo_name -%}{%- endcapture -%}
       <li>
@@ -22,6 +69,16 @@
           <div class="osso-cat__photo">
             {% if photo %}
               {{ photo | image_url: width: card_image_width | image_tag: loading: 'lazy', widths: card_image_widths, sizes: card_image_sizes, alt: '' }}
+              {% if hover_photo %}
+                <picture class="osso-cat__hover-photo" aria-hidden="true">
+                  <source
+                    media="(hover: hover) and (pointer: fine)"
+                    sizes="{{ card_image_sizes }}"
+                    srcset="{{ hover_photo | image_url: width: 320 }} 320w, {{ hover_photo | image_url: width: 640 }} 640w, {{ hover_photo | image_url: width: 900 }} 900w, {{ hover_photo | image_url: width: 1200 }} 1200w"
+                  >
+                  <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="{{ hover_photo.width }}" height="{{ hover_photo.height }}" loading="lazy" decoding="async">
+                </picture>
+              {% endif %}
             {% else %}
               {{ 'product-1' | placeholder_svg_tag }}
             {% endif %}
