@@ -1,8 +1,12 @@
 
 
 {%- assign block_settings = block.settings -%}
-{%- assign shipping_message = 'ossomosso_catalog.shipping' | t -%}
-{%- assign announcement_text = block_settings.text | default: shipping_message -%}
+{%- if localization.country.iso_code == 'ES' -%}
+  {%- assign shipping_message = 'ossomosso_catalog.shipping' | t -%}
+  {%- assign announcement_text = block_settings.text | default: shipping_message -%}
+{%- else -%}
+  {%- assign announcement_text = 'ossomosso_catalog.shipping_international' | t -%}
+{%- endif -%}
 {%- assign plain_text = announcement_text | strip_newlines | strip_html | strip -%}
 {%- assign block_index = section.blocks | find_index: 'id', block.id -%}
 

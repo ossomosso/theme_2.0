@@ -1,10 +1,11 @@
-<section class="ossomosso-catalog-heading" {{ section.shopify_attributes }}>
+<section class="ossomosso-catalog-heading"{% if collection.handle == 'all' %} data-osso-all{% endif %} {{ section.shopify_attributes }}>
   <h1>{% if collection.handle == 'all' %}{{ section.settings.heading | escape }}{% else %}{%- render 'ossomosso-collection-label', group: collection -%}{% endif %}</h1>
   {% if request.locale.iso_code == 'es' and collection.handle == 'portable-lamps' %}<div class="rte"><p>Lámparas de batería recargables por USB-C.</p></div>{% elsif collection.description != blank %}<div class="rte">{{ collection.description }}</div>{% endif %}
 </section>
 
 {% stylesheet %}
   .ossomosso-catalog-heading { margin: 0 auto; max-width: var(--page-width); padding: 32px var(--page-margin) 40px; }
+  .ossomosso-catalog-heading[data-osso-all] { padding-block-end: 20px; }
   .ossomosso-catalog-heading h1 { margin: 0; }
   .ossomosso-catalog-heading .rte { margin-top: 16px; }
 {% endstylesheet %}

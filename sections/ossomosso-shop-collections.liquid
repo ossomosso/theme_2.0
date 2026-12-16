@@ -1,6 +1,6 @@
 {% assign catalog = section.settings.collections %}
 {% if catalog != blank %}
-<div class="osso-cat" {% if request.page_type == 'index' %}data-osso-home{% endif %}>
+<div class="osso-cat" {% if request.page_type == 'index' %}data-osso-home{% elsif request.page_type == 'collection' and collection.handle == 'all' %}data-osso-all{% endif %}>
 {% if request.page_type == 'index' %}
   <header class="osso-cat__head">
     <h2>{% if section.settings.heading != blank %}{{ section.settings.heading | escape }}{% else %}{{ 'ossomosso_catalog.shop' | t }}{% endif %}</h2>
@@ -70,6 +70,7 @@
 .osso-cat__more{display:inline-flex;align-items:center;gap:.45rem;color:inherit;text-underline-offset:.2em;font-size:.875rem;min-height:44px}
 [data-osso-panel]>.osso-cat__more{margin-top:.65rem}
 .osso-cat__related{margin-top:clamp(36px,7vw,86px);padding-top:clamp(22px,4vw,47px);border-top:1px solid var(--color-border)}
+.osso-cat[data-osso-all] > .osso-cat__related:first-of-type{margin-block-start:16px}
 .osso-cat__title{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.25rem 1rem;margin-bottom:.9rem}
 @media(max-width:749px){.osso-cat__meta{flex:1;flex-direction:column;align-items:stretch;justify-content:flex-start}.osso-cat__price{margin-top:auto;padding-top:.12rem}}
 @media(min-width:750px){.osso-cat__grid{grid-template-columns:repeat(3,minmax(0,1fr))}}

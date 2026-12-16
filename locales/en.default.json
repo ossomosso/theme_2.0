@@ -553,6 +553,7 @@
     "shop": "Shop by collection",
     "view": "View collection",
     "from": "From",
-    "shipping": "Free shipping in Spain on orders from €69"
+    "shipping": "Free shipping in Spain on orders from €69",
+    "shipping_international": "Shipping calculated at checkout"
   }
 }

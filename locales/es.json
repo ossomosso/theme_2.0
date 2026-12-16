@@ -541,6 +541,7 @@
     "shop": "Compra por colección",
     "view": "Ver colección",
     "from": "Desde",
-    "shipping": "Envío gratis en España desde 69 €"
+    "shipping": "Envío gratis en España desde 69 €",
+    "shipping_international": "Gastos de envío calculados al finalizar la compra"
   }
 }
