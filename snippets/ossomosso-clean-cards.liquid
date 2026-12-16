@@ -16,12 +16,12 @@
         assign card_url = variant.url | default: item.url
         assign photo_name = photo.src | split: '/' | last | split: '?' | first
         assign hover_photo = nil
-        if request.page_type == 'collection' and settings.show_second_image_on_hover and photo
+        if request.page_type == 'collection' and show_hover and photo
           assign best_hover_score = 0
           assign color_key = variant.title | handleize
 
           for candidate in item.media
-            if candidate.media_type != 'image' or candidate.preview_image.id == photo.id or candidate.preview_image.src == photo.src
+            if candidate.media_type != 'image' or candidate.preview_image.src == photo.src
               continue
             endif
             assign candidate_name = candidate.preview_image.src | split: '/' | last | split: '?' | first | downcase

@@ -749,6 +749,7 @@
     "below_media": "Below media"
   },
   "settings": {
+    "ossomosso_collection_hover": "Second photo on hover",
     "ossomosso_collection_view": "Collection view switcher",
     "accordion": "Accordion",
     "account": "Account",

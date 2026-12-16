@@ -29,12 +29,12 @@
       </label>
     </fieldset>
   {% endif %}
-  {% if collection.handle != 'all' %}{% render 'ossomosso-clean-cards', source: collection, count: 50 %}{% endif %}
+  {% if collection.handle != 'all' %}{% render 'ossomosso-clean-cards', source: collection, count: 50, show_hover: section.settings.enable_collection_hover %}{% endif %}
   {% for group in catalog %}
     {% if group.handle != collection.handle and group.products_count > 0 %}
       <section class="osso-cat__related">
         <div class="osso-cat__title"><h2>{%- render 'ossomosso-collection-label', group: group -%}</h2><a class="osso-cat__more" href="{{ group.url }}">{{ 'ossomosso_catalog.view' | t }} <span aria-hidden="true">↗</span></a></div>
-        {% render 'ossomosso-clean-cards', source: group, count: 50 %}
+        {% render 'ossomosso-clean-cards', source: group, count: 50, show_hover: section.settings.enable_collection_hover %}
       </section>
     {% endif %}
   {% endfor %}
@@ -120,5 +120,5 @@ document.addEventListener('shopify:section:load', event => event.target.querySel
 })();
 </script>
 {% schema %}
-{"name":"Ossomosso · Collections","settings":[{"type":"text","id":"heading","label":"Homepage heading (optional)"},{"type":"collection_list","id":"collections","label":"Collections in order","limit":6},{"type":"range","id":"home_limit","label":"Models per collection on homepage","min":2,"max":8,"default":4},{"type":"checkbox","id":"enable_collection_view","label":"t:settings.ossomosso_collection_view","default":true}],"presets":[{"name":"Ossomosso · Collections"}]}
+{"name":"Ossomosso · Collections","settings":[{"type":"text","id":"heading","label":"Homepage heading (optional)"},{"type":"collection_list","id":"collections","label":"Collections in order","limit":6},{"type":"range","id":"home_limit","label":"Models per collection on homepage","min":2,"max":8,"default":4},{"type":"checkbox","id":"enable_collection_view","label":"t:settings.ossomosso_collection_view","default":true},{"type":"checkbox","id":"enable_collection_hover","label":"t:settings.ossomosso_collection_hover","default":true}],"presets":[{"name":"Ossomosso · Collections"}]}
 {% endschema %}
