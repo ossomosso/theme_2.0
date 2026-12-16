@@ -1,4 +1,8 @@
 {%- comment -%}Bottom-edge colors sampled from existing catalogue crops; unmatched photos inherit the neutral card background.{%- endcomment -%}
+{%- assign photo_suffix = filename | slice: -19, 19 -%}
+{%- if photo_suffix == '-2400x3000-v26.webp' or photo_suffix == '-2400x3000-v27.webp' -%}
+  #eeeae9
+{%- else -%}
 {%- liquid
   case filename
     when 'Brisa_Ossomosso_Base-Azul-257.webp'
@@ -49,3 +53,4 @@
       echo '#efefef'
   endcase
 -%}
+{%- endif -%}
