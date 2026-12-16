@@ -39,13 +39,49 @@
 </aside>
 
 {% style %}
-  .ossomosso-announcement .announcement-bar__text{line-height:1.5}
-  @media(min-width:901px){
-    #header-group:has(.announcement-bar.ossomosso-announcement) > .header-section:has(> #header-component){margin-block-start:8px}
-    .ossomosso-announcement .announcement-bar__text{padding-block:2px}
+  .ossomosso-announcement .announcement-bar__text {
+    line-height: 1.5;
   }
-  @media(max-width:900px){
-    .ossomosso-announcement .announcement-bar__text{font-size:calc(var(--font-size,.75rem) * .91667)}
+
+  #header-group:has(.ossomosso-announcement):has(> .header-section > #header-component) {
+    --osso-announcement-gap: 6px;
+    --osso-announcement-radius: 12px;
+  }
+
+  #header-group:has(.announcement-bar.ossomosso-announcement) > .header-section:has(> #header-component) {
+    margin-block-start: var(--osso-announcement-gap);
+  }
+
+  /* Extend the editable announcement color into the navbar's top corners without clipping the menu. */
+  #header-group:has(> .header-section > #header-component) .ossomosso-announcement::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 100%;
+    block-size: calc(var(--osso-announcement-gap) + var(--osso-announcement-radius));
+    z-index: 1;
+    pointer-events: none;
+    background:
+      linear-gradient(var(--color-background), var(--color-background)) top / 100% var(--osso-announcement-gap) no-repeat,
+      radial-gradient(circle at bottom right, transparent calc(var(--osso-announcement-radius) - 0.5px), var(--color-background) calc(var(--osso-announcement-radius) + 0.5px)) bottom left / var(--osso-announcement-radius) var(--osso-announcement-radius) no-repeat,
+      radial-gradient(circle at bottom left, transparent calc(var(--osso-announcement-radius) - 0.5px), var(--color-background) calc(var(--osso-announcement-radius) + 0.5px)) bottom right / var(--osso-announcement-radius) var(--osso-announcement-radius) no-repeat;
+  }
+
+  @media (min-width: 901px) {
+    #header-group:has(.ossomosso-announcement):has(> .header-section > #header-component) {
+      --osso-announcement-gap: 14px;
+      --osso-announcement-radius: 18px;
+    }
+
+    .ossomosso-announcement .announcement-bar__text {
+      padding-block: 2px;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .ossomosso-announcement .announcement-bar__text {
+      font-size: calc(var(--font-size, 0.75rem) * 0.91667);
+    }
   }
 {% endstyle %}
 
