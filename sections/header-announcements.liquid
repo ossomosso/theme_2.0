@@ -45,14 +45,14 @@
 
   #header-group:has(.ossomosso-announcement):has(> .header-section > #header-component) {
     --osso-announcement-gap: 6px;
-    --osso-announcement-radius: 12px;
+    --osso-announcement-radius: 7px;
   }
 
   #header-group:has(.announcement-bar.ossomosso-announcement) > .header-section:has(> #header-component) {
     margin-block-start: var(--osso-announcement-gap);
   }
 
-  /* Extend the editable announcement color into the navbar's top corners without clipping the menu. */
+  /* The cove connects the two edges; the gap stays transparent across the center. */
   #header-group:has(> .header-section > #header-component) .ossomosso-announcement::after {
     content: '';
     position: absolute;
@@ -62,19 +62,14 @@
     z-index: 1;
     pointer-events: none;
     background:
-      linear-gradient(var(--color-background), var(--color-background)) top / 100% var(--osso-announcement-gap) no-repeat,
-      radial-gradient(circle at bottom right, transparent calc(var(--osso-announcement-radius) - 0.5px), var(--color-background) calc(var(--osso-announcement-radius) + 0.5px)) bottom left / var(--osso-announcement-radius) var(--osso-announcement-radius) no-repeat,
-      radial-gradient(circle at bottom left, transparent calc(var(--osso-announcement-radius) - 0.5px), var(--color-background) calc(var(--osso-announcement-radius) + 0.5px)) bottom right / var(--osso-announcement-radius) var(--osso-announcement-radius) no-repeat;
+      radial-gradient(ellipse var(--osso-announcement-radius) calc(var(--osso-announcement-gap) + var(--osso-announcement-radius)) at bottom right, transparent 98%, var(--color-background) 100%) left / var(--osso-announcement-radius) 100% no-repeat,
+      radial-gradient(ellipse var(--osso-announcement-radius) calc(var(--osso-announcement-gap) + var(--osso-announcement-radius)) at bottom left, transparent 98%, var(--color-background) 100%) right / var(--osso-announcement-radius) 100% no-repeat;
   }
 
   @media (min-width: 901px) {
     #header-group:has(.ossomosso-announcement):has(> .header-section > #header-component) {
       --osso-announcement-gap: 14px;
       --osso-announcement-radius: 18px;
-    }
-
-    .ossomosso-announcement .announcement-bar__text {
-      padding-block: 2px;
     }
   }
 
