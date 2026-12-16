@@ -39,6 +39,10 @@
 </aside>
 
 {% style %}
+  .ossomosso-announcement {
+    box-shadow: inset 0 -4px 5px -4px rgb(38 18 21 / 32%);
+  }
+
   .ossomosso-announcement .announcement-bar__text {
     line-height: 1.5;
   }
@@ -53,7 +57,7 @@
     margin-block-start: var(--osso-announcement-gap);
   }
 
-  /* On small screens the cove meets the viewport edge before the navbar can cover it. */
+  /* The coves end at the navbar seam, leaving the center of the gap clear. */
   #header-group:has(> .header-section > #header-component) .ossomosso-announcement::after {
     content: '';
     position: absolute;
@@ -64,15 +68,13 @@
     pointer-events: none;
     background:
       radial-gradient(ellipse var(--osso-announcement-radius) var(--osso-announcement-cove-depth) at bottom right, transparent 98%, var(--color-background) 100%) left / var(--osso-announcement-radius) 100% no-repeat,
-      radial-gradient(ellipse var(--osso-announcement-radius) var(--osso-announcement-cove-depth) at bottom left, transparent 98%, var(--color-background) 100%) right / var(--osso-announcement-radius) 100% no-repeat,
-      linear-gradient(rgb(38 18 21 / 10%), transparent) top / 100% 4px no-repeat;
+      radial-gradient(ellipse var(--osso-announcement-radius) var(--osso-announcement-cove-depth) at bottom left, transparent 98%, var(--color-background) 100%) right / var(--osso-announcement-radius) 100% no-repeat;
   }
 
   @media (min-width: 901px) {
     #header-group:has(.ossomosso-announcement):has(> .header-section > #header-component) {
       --osso-announcement-gap: 14px;
-      --osso-announcement-radius: 18px;
-      --osso-announcement-cove-depth: calc(var(--osso-announcement-gap) + var(--osso-announcement-radius));
+      --osso-announcement-radius: 14px;
     }
   }
 
