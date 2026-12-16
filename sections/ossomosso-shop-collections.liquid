@@ -33,7 +33,7 @@
   {% for group in catalog %}
     {% if group.handle != collection.handle and group.products_count > 0 %}
       <section class="osso-cat__related">
-        <div class="osso-cat__title"><h2>{%- render 'ossomosso-collection-label', group: group -%}</h2><a class="osso-cat__more" href="{{ group.url }}">{{ 'ossomosso_catalog.view' | t }} <span aria-hidden="true">↗</span></a></div>
+        <div class="osso-cat__title"><h2>{%- render 'ossomosso-collection-label', group: group -%}</h2></div>
         {% render 'ossomosso-clean-cards', source: group, count: 50, show_hover: section.settings.enable_collection_hover %}
       </section>
     {% endif %}
