@@ -48,16 +48,16 @@
   }
 
   #header-group:has(.ossomosso-announcement):has(> .header-section > #header-component) {
-    --osso-announcement-gap: 6px;
+    --osso-announcement-gap: 9px;
     --osso-announcement-radius: 7px;
-    --osso-announcement-cove-depth: var(--osso-announcement-gap);
+    --osso-announcement-cove-depth: 6px;
   }
 
   #header-group:has(.announcement-bar.ossomosso-announcement) > .header-section:has(> #header-component) {
     margin-block-start: var(--osso-announcement-gap);
   }
 
-  /* The coves end at the navbar seam, leaving the center of the gap clear. */
+  /* Keep the coves compact while leaving the center of the gap clear. */
   #header-group:has(> .header-section > #header-component) .ossomosso-announcement::after {
     content: '';
     position: absolute;
@@ -73,8 +73,9 @@
 
   @media (min-width: 901px) {
     #header-group:has(.ossomosso-announcement):has(> .header-section > #header-component) {
-      --osso-announcement-gap: 14px;
+      --osso-announcement-gap: 18px;
       --osso-announcement-radius: 14px;
+      --osso-announcement-cove-depth: 14px;
     }
   }
 
