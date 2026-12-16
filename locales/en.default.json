@@ -544,6 +544,9 @@
     "subscribe": "Subscribe"
   },
   "ossomosso_catalog": {
+    "collection_view": "Collection view",
+    "photo_view": "Full photo",
+    "grid_view": "Grid",
     "battery": "Battery",
     "corded": "Corded",
     "vases": "Vases",

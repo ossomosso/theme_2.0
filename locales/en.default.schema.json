@@ -749,6 +749,7 @@
     "below_media": "Below media"
   },
   "settings": {
+    "ossomosso_collection_view": "Collection view switcher",
     "accordion": "Accordion",
     "account": "Account",
     "actions_display_style": "Menu style",

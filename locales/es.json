@@ -532,6 +532,9 @@
     "subscribe": "Suscribirme"
   },
   "ossomosso_catalog": {
+    "collection_view": "Vista de la colección",
+    "photo_view": "Foto completa",
+    "grid_view": "Retícula",
     "battery": "Batería",
     "corded": "Cable",
     "vases": "Jarrones",
