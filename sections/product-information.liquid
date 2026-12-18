@@ -829,10 +829,10 @@
     padding-inline: 0;
   }
   #shopify-section-{{ section.id }} .product-details .buy-buttons-block .osso-delivery {
-    margin-block-start: .45rem;
+    margin-block-start: 1rem;
   }
   @media screen and (max-width: 749px) {
-    body:has(#shopify-section-{{ section.id }} .sticky-add-to-cart__bar[data-stuck="true"]) inbox-online-store-chat:not([is-open="true"]) {
+    body:has(#shopify-section-{{ section.id }} .sticky-add-to-cart__bar[data-stuck="true"]) shopify-chat:not([open])::part(activator) {
       translate: 0 -6rem;
     }
   }
