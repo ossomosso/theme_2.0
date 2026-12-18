@@ -28,6 +28,14 @@
 
     {%- render 'meta-tags' -%}
     {%- render 'stylesheets' -%}
+    {% if request.path contains "/policies/shipping-policy" %}
+      {% style %}
+        .shopify-policy__body > h1:first-child,
+        .shopify-policy__body > .rte > h1:first-child { display: none; }
+        .shopify-policy__body h2 { font-size: clamp(1.45rem, 3.8vw, 2rem); line-height: 1.15; }
+        .shopify-policy__body h3 { font-size: clamp(1.15rem, 3vw, 1.5rem); line-height: 1.2; }
+      {% endstyle %}
+    {% endif %}
     {% if settings.black_friday_enabled %}{{ 'ossomosso-black-friday.css' | asset_url | stylesheet_tag }}{% endif %}
     {%- capture christmas_active -%}{% render 'ossomosso-christmas-active' %}{%- endcapture -%}
     {% if christmas_active == '1' %}{{ 'ossomosso-christmas.css' | asset_url | stylesheet_tag }}{% endif %}
