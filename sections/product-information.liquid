@@ -831,6 +831,11 @@
   #shopify-section-{{ section.id }} .product-details .buy-buttons-block .osso-delivery {
     margin-block-start: .45rem;
   }
+  @media screen and (max-width: 749px) {
+    body:has(#shopify-section-{{ section.id }} .sticky-add-to-cart__bar[data-stuck="true"]) inbox-online-store-chat:not([is-open="true"]) {
+      translate: 0 -6rem;
+    }
+  }
 {% endstyle %}
 
 {% schema %}
