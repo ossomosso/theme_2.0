@@ -41,6 +41,13 @@
     </summary>
 
     <div class="details-content">
+      {%- assign shipping_heading = block_settings.heading | strip_html | handleize -%}
+      {%- assign shipping_variant = closest.product.selected_or_first_available_variant -%}
+      {%- if request.page_type == "product" and section.id contains "__main" and shipping_variant.requires_shipping -%}
+        {%- if shipping_heading == "shipping-and-returns" or shipping_heading == "envios-y-devoluciones" -%}
+          {% render "ossomosso-shipping-note" %}
+        {%- endif -%}
+      {%- endif -%}
       {% content_for 'blocks' %}
     </div>
   </details>

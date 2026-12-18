@@ -60,6 +60,9 @@
     >
       {{- cart.item_count -}}
     </span>
+    {%- if drawer_shipping and cart.requires_shipping -%}
+      {% render "ossomosso-shipping-note", in_cart: true, drawer_shipping: true %}
+    {%- endif -%}
     <form
       action="{{ routes.cart_url }}"
       class="cart-form"

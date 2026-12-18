@@ -1,35 +1,100 @@
-{% doc %}
-  Displays the domestic rate for the Spanish EUR market.
-  @param {boolean} [in_cart] - Use the current discounted cart total.
-{% enddoc %}
-{%- if localization.country.iso_code == 'ES' and cart.currency.iso_code == 'EUR' -%}
-  {%- liquid
+{%- liquid
+  assign country = localization.country.iso_code
+  assign lang = request.locale.iso_code | slice: 0, 2
+  assign eu = 'AT,BE,BG,HR,CY,CZ,DE,DK,EE,FI,FR,GR,HU,IE,IT,LV,LT,LU,MT,NL,PL,PT,RO,SK,SI,SE' | split: ','
+  assign threshold = 0
+  assign rate_es = ''
+  assign rate_en = ''
+  if country == 'ES'
+    assign rate_es = '5,99 €'
+    assign rate_en = '€5.99'
     assign threshold = 6900
-    assign standard_rate = 599
-    assign remaining = threshold | minus: cart.total_price
-    capture rate_label
-      render 'format-price', price: standard_rate
-    endcapture
-    capture limit_label
-      render 'format-price', price: threshold
-    endcapture
-  -%}
-  <div class="osso-delivery"{% if in_cart %} role="status" aria-atomic="true"{% endif %}>
-    <a href="{{ shop.shipping_policy.url }}">
-      {%- if in_cart and remaining <= 0 -%}
-        {{ 'ossomosso_catalog.free' | t | escape }}
-      {%- elsif in_cart -%}
-        {%- capture amount_label -%}{% render 'format-price', price: remaining %}{%- endcapture -%}
-        {{ 'ossomosso_catalog.progress' | t: rate: rate_label, amount: amount_label | escape }}
+  elsif eu contains country
+    assign rate_es = '8,99 €'
+    assign rate_en = '€8.99'
+    assign threshold = 9901
+  elsif country == 'US'
+    assign rate_es = '19,99 €'
+    assign rate_en = '€19.99'
+  endif
+  assign amount_left = threshold | minus: cart.total_price | at_least: 0
+  assign can_track = false
+  if in_cart and threshold > 0 and cart.currency.iso_code == 'EUR'
+    assign can_track = true
+    assign completion = cart.total_price | times: 100 | divided_by: threshold | at_most: 100
+  endif
+  assign symbol = rate_en
+  assign country_label = localization.country.name | default: country
+  if lang == 'es'
+    assign symbol = rate_es
+  endif
+  if can_track and amount_left == 0
+    assign symbol = '€0.00'
+    if lang == 'es'
+      assign symbol = '0,00 €'
+    endif
+  endif
+-%}
+{%- capture qualification -%}
+  {%- if lang == 'es' -%}
+    {%- if country == 'ES' -%}Envío estándar gratis desde 69 €.
+    {%- elsif eu contains country -%}Envío estándar gratis en pedidos superiores a 99 €.{%- endif -%}
+  {%- else -%}
+    {%- if country == 'ES' -%}Free standard shipping from €69.
+    {%- elsif eu contains country -%}Free standard shipping on orders over €99.{%- endif -%}
+  {%- endif -%}
+{%- endcapture -%}
+<div class="osso-delivery{% if drawer_shipping %} osso-delivery--drawer{% endif %}"{% if in_cart %} role="status" aria-atomic="true"{% endif %}>
+  <p class="osso-delivery__estimate">
+    {%- if symbol != blank -%}
+      {%- if lang == 'es' -%}
+        Envío estándar estimado ({{ country_label | escape }}): <strong>{{ symbol }}</strong>
       {%- else -%}
-        {{ 'ossomosso_catalog.delivery' | t: rate: rate_label, limit: limit_label | escape }}
+        Estimated standard shipping ({{ country_label | escape }}): <strong>{{ symbol }}</strong>
       {%- endif -%}
-    </a>
-  </div>
-{%- endif -%}
+    {%- else -%}
+      {%- if lang == 'es' -%}Confirma la disponibilidad y el coste de envío al finalizar la compra.
+      {%- else -%}Confirm shipping availability and cost at checkout.{%- endif -%}
+    {%- endif -%}
+  </p>
+  {%- if can_track -%}
+    <p class="osso-delivery__message">
+      {%- if amount_left == 0 -%}
+        {%- if lang == 'es' -%}Tu pedido ya tiene envío gratis.
+        {%- else -%}Your order qualifies for free shipping.{%- endif -%}
+      {%- elsif lang == 'es' -%}Te faltan <strong>{% render 'format-price', price: amount_left %}</strong> para el envío gratis.
+      {%- else -%}Add <strong>{% render 'format-price', price: amount_left %}</strong> for free shipping.{%- endif -%}
+    </p>
+    {%- if drawer_shipping -%}
+      <div class="osso-delivery__track" aria-hidden="true"><span style="--osso-shipping-completion: {{ completion }}%"></span></div>
+    {%- endif -%}
+  {%- elsif qualification != blank -%}
+    <p class="osso-delivery__message">{{ qualification }}</p>
+  {%- endif -%}
+</div>
+
 {% stylesheet %}
-  .osso-delivery { font-family: var(--font-body--family); font-size: .8125rem; font-weight: 400; line-height: 1.45; color: var(--color-foreground); text-transform: none; letter-spacing: normal; text-align: start; text-wrap: pretty; }
-  .osso-delivery a { color: inherit; display: inline-block; padding-block: .4rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .21em; text-decoration-color: currentColor; }
-  .osso-delivery a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-  .cart-totals .osso-delivery { text-align: end; }
+  .osso-delivery {
+    font: 400 .875rem/1.45 var(--font-body--family);
+    color: inherit;
+    text-align: start;
+  }
+  .osso-delivery p { margin: 0; }
+  .osso-delivery__message { margin-block-start: .2rem !important; }
+  .osso-delivery--drawer { padding: .25rem 0 1.15rem; }
+  .osso-delivery__track {
+    margin-block-start: .7rem;
+    height: .3rem;
+    border-radius: 999px;
+    background: rgb(var(--color-foreground-rgb) / .12);
+    overflow: hidden;
+  }
+  .osso-delivery__track > span {
+    display: block;
+    width: var(--osso-shipping-completion);
+    height: 100%;
+    border-radius: inherit;
+    background: #92484b;
+  }
+  .details-content > .osso-delivery { margin-block-end: .75rem; }
 {% endstylesheet %}
