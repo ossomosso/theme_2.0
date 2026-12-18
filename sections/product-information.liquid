@@ -773,8 +773,8 @@
 {% endstylesheet %}
 
 {% style %}
-  #shopify-section-{{ section.id }} .product-details product-price .osso-delivery,
-  #shopify-section-{{ section.id }} .product-details product-price .osso-delivery a {
+  #shopify-section-{{ section.id }} .product-details .buy-buttons-block .osso-delivery,
+  #shopify-section-{{ section.id }} .product-details .buy-buttons-block .osso-delivery a {
     font: 400 .8125rem/1.45 var(--font-body--family);
     letter-spacing: normal;
     text-transform: none;
@@ -782,7 +782,7 @@
     white-space: normal;
     text-align: start;
   }
-  #shopify-section-{{ section.id }} .product-details product-price .osso-delivery a {
+  #shopify-section-{{ section.id }} .product-details .buy-buttons-block .osso-delivery a {
     display: inline-block;
     padding-block: .4rem;
     text-decoration: underline;
@@ -824,6 +824,12 @@
       font-weight: 400;
       font-variant-numeric: tabular-nums;
     }
+  }
+  #shopify-section-{{ section.id }} .product-details .buy-buttons-block {
+    padding-inline: 0;
+  }
+  #shopify-section-{{ section.id }} .product-details .buy-buttons-block .osso-delivery {
+    margin-block-start: .45rem;
   }
 {% endstyle %}
 

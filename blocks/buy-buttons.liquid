@@ -236,6 +236,9 @@
         {%- endif -%}
       {%- endform -%}
     </product-form-component>
+    {%- if request.page_type == "product" and section.id contains "__main" and variant.requires_shipping -%}
+      {% render "ossomosso-shipping-note" %}
+    {%- endif -%}
     {%- if portable_product != blank -%}
       {% render 'ossomosso-portable-link', portable: portable_product, options: block_settings %}
     {%- endif -%}
