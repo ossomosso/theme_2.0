@@ -59,6 +59,9 @@
     show_sale_price_first: block_settings.show_sale_price_first
   %}
 
+  {% if request.page_type == 'product' and section.id contains '__main' and product_resource.id == product.id and selected_variant.requires_shipping %}
+    {% render 'ossomosso-shipping-note' %}
+  {% endif %}
   {% if block_settings.show_tax_info %}
     <div class="tax-note">
       {%- if cart.duties_included and cart.taxes_included -%}

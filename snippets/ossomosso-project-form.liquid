@@ -26,7 +26,7 @@
       <div class="osso-custom__fields">
         <div class="osso-custom__wide"><label for="{{ form_id }}-company">{{ 'ossomosso_custom.company_optional' | t }}</label><input id="{{ form_id }}-company" name="contact[Company]" autocomplete="organization"></div>
         <div><label for="{{ form_id }}-quantity">{{ 'ossomosso_custom.quantity' | t }}</label><input id="{{ form_id }}-quantity" type="number" name="contact[Approximate quantity]" min="1" step="1" inputmode="numeric"></div>
-        <div><label for="{{ form_id }}-date">{{ 'ossomosso_custom.date' | t }}</label><input id="{{ form_id }}-date" type="date" name="contact[Preferred delivery date]"></div>
+        <div><label for="{{ form_id }}-date">{{ 'ossomosso_custom.date' | t }}</label><input id="{{ form_id }}-date" type="date" name="contact[Preferred delivery date]" min="{{ 'now' | date: '%Y-%m-%d' }}"></div>
         <div class="osso-custom__wide"><label for="{{ form_id }}-budget">{{ 'ossomosso_custom.budget' | t }}</label><input id="{{ form_id }}-budget" name="contact[Indicative budget]"></div>
       </div>
     </details>

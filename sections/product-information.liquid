@@ -605,7 +605,9 @@
       max-width: none;
       font-size: clamp(1.35rem, 7.5cqi, 3.5rem);
       line-height: 1.05;
-      white-space: nowrap;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      text-wrap: balance;
     }
   }
 
@@ -655,35 +657,23 @@
       box-shadow: none;
     }
 
-    .osso-pdp .product-details > .group-block > .group-block-content:has(> .text-block > h1):has(> product-price) {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-items: start;
-      column-gap: 0.75rem;
-    }
-
-    .osso-pdp .product-details > .group-block > .group-block-content > * {
-      grid-column: 1 / -1;
-    }
-
-    .osso-pdp .product-details > .group-block > .group-block-content > .text-block:has(> h1) {
-      grid-area: 1 / 1;
-    }
-
+    /* Keep price and financing in the reading order, clear of the floating chat. */
     .osso-pdp .product-details > .group-block > .group-block-content > product-price {
-      grid-area: 1 / 2;
-      justify-self: end;
-      padding-block: 0.25rem 0;
-      text-align: end;
+      align-self: stretch;
+      margin-block-start: -0.3rem;
+      padding-block: 0;
+      text-align: start;
     }
 
     .osso-pdp .product-details product-price .price {
-      font-size: clamp(1rem, 5vw, 1.4rem);
+      font-size: clamp(1.15rem, 5vw, 1.4rem);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
       white-space: nowrap;
     }
 
     .osso-pdp .product-details product-price .payment-terms {
-      max-inline-size: 9rem;
+      max-inline-size: 100%;
     }
   }
 
@@ -695,7 +685,10 @@
 
     .product-information .product-details h1 {
       max-width: none;
-      font-size: clamp(1.8rem, 10vw, 2.8rem);
+      font-size: clamp(1.75rem, 8vw, 2.35rem);
+      line-height: 1.04;
+      text-wrap: balance;
+      overflow-wrap: anywhere;
     }
 
     .sticky-add-to-cart__bar {
@@ -778,6 +771,56 @@
     }
   }
 {% endstylesheet %}
+
+{% style %}
+  #shopify-section-{{ section.id }} .product-details product-price .osso-delivery,
+  #shopify-section-{{ section.id }} .product-details product-price .osso-delivery a {
+    font: 400 .8125rem/1.45 var(--font-body--family);
+    letter-spacing: normal;
+    text-transform: none;
+    color: inherit;
+    white-space: normal;
+    text-align: start;
+  }
+  #shopify-section-{{ section.id }} .product-details product-price .osso-delivery a {
+    display: inline-block;
+    padding-block: .4rem;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+  @media screen and (max-width: 749px) {
+    #shopify-section-{{ section.id }} .product-details > .group-block > .group-block-content {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      row-gap: 12px;
+      min-width: 0;
+    }
+    #shopify-section-{{ section.id }} .product-details > .group-block > .group-block-content > :is(product-price,.text-block:has(> h1)) {
+      grid-area: auto;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      align-self: stretch;
+      text-align: start;
+      padding-block: 0;
+    }
+    #shopify-section-{{ section.id }} .product-details h1 {
+      font-size: clamp(1.7rem, 7.6vw, 2.3rem);
+      line-height: 1.08;
+      white-space: normal;
+      overflow-wrap: break-word;
+      text-wrap: balance;
+    }
+    #shopify-section-{{ section.id }} .product-details product-price .price {
+      font: 600 1.25rem/1.25 var(--font-body--family);
+    }
+    #shopify-section-{{ section.id }} .product-details product-price [ref="priceContainer"] {
+      text-align: start;
+      justify-content: flex-start;
+    }
+  }
+{% endstyle %}
 
 {% schema %}
 {

@@ -156,7 +156,13 @@
                       style="--ratio:{{ ratio }};"
                     >
                       {%- liquid
-                        assign cart_image_alt = item.image.alt | split: '[color:' | first | strip | default: item.product.title
+                        assign cart_image_alt = item.product.title
+                        unless item.product.has_only_default_variant
+                          capture cart_colour
+                            render 'ossomosso-color-name', value: item.variant.title
+                          endcapture
+                          assign cart_image_alt = cart_image_alt | append: ' — ' | append: cart_colour
+                        endunless
                         echo item.image | image_url: width: 250 | image_tag: class: 'cart-items__media-image border-style', style: border_override, alt: cart_image_alt
                       -%}
                     </a>

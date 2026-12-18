@@ -17,8 +17,25 @@
 {%- enddoc -%}
 
 {% liquid
-  assign media_description = media.alt | split: '[' | first | strip
-  assign media_description = media_description | default: selected_product.title | default: product.title
+  assign product_name = selected_product.title | default: product.title
+  assign media_description = media.alt | default: '' | strip
+  assign tag = media_description | split: ']' | first | downcase
+  if tag contains '[color:'
+    assign media_color = tag | split: '[color:' | last | strip
+    capture colour_name
+      render 'ossomosso-color-name', value: media_color
+    endcapture
+    assign media_description = media_description | split: ']' | slice: 1, 10 | join: ']' | strip
+    if media_description == blank or request.locale.iso_code == 'en'
+      assign media_description = product_name | append: ' — ' | append: colour_name
+    endif
+  elsif tag == '[common'
+    assign media_description = media_description | split: ']' | slice: 1, 10 | join: ']' | strip
+    if request.locale.iso_code == 'en'
+      assign media_description = product_name
+    endif
+  endif
+  assign media_description = media_description | default: product_name
   assign widths = widths | default: '240, 352, 832, 1200, 1600, 1920, 2560, 3840'
   assign ref_image_to_transition = ''
   if settings.transition_to_main_product

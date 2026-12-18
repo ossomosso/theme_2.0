@@ -39,7 +39,7 @@
     {% if block_settings.link != blank %}
       <a
         class="announcement-bar__link"
-        href="{{ block_settings.link }}"
+        href="{% if block_settings.link == '/policies/shipping-policy' %}{{ shop.shipping_policy.url }}{% else %}{{ block_settings.link | escape }}{% endif %}"
       >
         <span class="visually-hidden">
           {{ announcement_text | strip_html }}

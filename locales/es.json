@@ -86,7 +86,7 @@
     "price_filter_high": "Precio alto"
   },
   "actions": {
-    "add_to_cart": "Agregar al carrito",
+    "add_to_cart": "Añadir al carrito",
     "clear_all": "Borrar todo",
     "remove": "Quitar",
     "view_in_your_space": "Ver en tu espacio",
@@ -102,7 +102,7 @@
     "view_all": "Ver todo",
     "add": "Añadir",
     "choose": "Elegir",
-    "added": "Agregada",
+    "added": "Añadido",
     "show_less": "Mostrar menos",
     "show_more": "Mostrar más",
     "close": "Cerrar",
@@ -134,7 +134,7 @@
     "localization_region_and_language": "Región e idioma",
     "no_results_found": "No se han encontrado resultados",
     "cart_total": "Total del carrito",
-    "your_cart_is_empty": "Tu carrito esta vacío",
+    "your_cart_is_empty": "Tu carrito está vacío",
     "product_image": "Imagen del producto",
     "product_information": "Información del producto",
     "quantity": "Cantidad",
@@ -284,9 +284,9 @@
     "view_cart": "Ver carrito",
     "your_cart": "Tu carrito",
     "items_added_to_cart": {
-      "one": "Se agregó un artículo al carrito",
-      "other": "Se agregaron {{ count }} artículos al carrito",
-      "many": "Se agregaron {{ count }} artículos al carrito"
+      "one": "Se ha añadido un artículo al carrito",
+      "other": "Se han añadido {{ count }} artículos al carrito",
+      "many": "Se han añadido {{ count }} artículos al carrito"
     },
     "quick_order_list": "Lista de pedidos rápidos"
   },
@@ -317,10 +317,10 @@
   },
   "products": {
     "product": {
-      "add_to_cart": "Agregar al carrito",
-      "added_to_cart": "Agregado al carrito",
-      "adding_to_cart": "Agregando...",
-      "add_to_cart_error": "Error al agregar al carrito",
+      "add_to_cart": "Añadir al carrito",
+      "added_to_cart": "Añadido al carrito",
+      "adding_to_cart": "Añadiendo…",
+      "add_to_cart_error": "Error al añadir al carrito",
       "sold_out": "Agotado",
       "unavailable": "No disponible",
       "quantity_error_max": "Este artículo tiene un máximo de {{ maximum }}.",
@@ -330,7 +330,7 @@
       "quantity_maximum": "Máximo de {{ maximum }}",
       "in_cart": "en el carrito",
       "default_title": "Título predeterminado",
-      "sticky_add_to_cart": "Barra de agregar rápido al carrito"
+      "sticky_add_to_cart": "Barra de compra rápida"
     }
   },
   "fields": {
@@ -506,11 +506,12 @@
 },
   "ossomosso_christmas": {
     "banner": "IDEAS PARA REGALAR ESTA NAVIDAD",
-    "eyebrow": "REGALOS QUE SE QUEDAN",
+    "eyebrow": "DISEÑO HECHO EN MADRID",
     "title": "Una Navidad",
     "emphasis": "con diseño.",
-    "body": "Una luz para alguien especial. Una pieza para ti. Combina tus lámparas y jarrones favoritos y regala diseño esta Navidad.",
-    "cta": "Encuentra tus regalos"
+    "body": "Lámparas y jarrones que imprimimos en 3D bajo pedido en Madrid. Elige la forma y el color para esa persona que tienes en mente.",
+    "image_alt": "Lámpara Brisa con base verde y pantalla blanca de perfil curvo",
+    "cta": "Ver la colección"
 },
   "ossomosso_bf": {
     "up_to": "HASTA UN {{ rate }}%",
@@ -532,6 +533,10 @@
     "subscribe": "Suscribirme"
   },
   "ossomosso_catalog": {
+    "delivery": "Envío a España por {{ rate }} · Gratis desde {{ limit }}",
+    "progress": "Envío a España por {{ rate }}. Te faltan {{ amount }} para el envío gratis.",
+    "free": "Tu pedido ya tiene envío estándar gratis en España.",
+    "tagged": "etiqueta «{{ tags }}»",
     "collection_view": "Vista de la colección",
     "photo_view": "Foto completa",
     "grid_view": "Retícula",

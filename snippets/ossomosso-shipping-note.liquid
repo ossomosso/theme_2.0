@@ -1,0 +1,35 @@
+{% doc %}
+  Displays the domestic rate for the Spanish EUR market.
+  @param {boolean} [in_cart] - Use the current discounted cart total.
+{% enddoc %}
+{%- if localization.country.iso_code == 'ES' and cart.currency.iso_code == 'EUR' -%}
+  {%- liquid
+    assign threshold = 6900
+    assign standard_rate = 599
+    assign remaining = threshold | minus: cart.total_price
+    capture rate_label
+      render 'format-price', price: standard_rate
+    endcapture
+    capture limit_label
+      render 'format-price', price: threshold
+    endcapture
+  -%}
+  <div class="osso-delivery"{% if in_cart %} role="status" aria-atomic="true"{% endif %}>
+    <a href="{{ shop.shipping_policy.url }}">
+      {%- if in_cart and remaining <= 0 -%}
+        {{ 'ossomosso_catalog.free' | t | escape }}
+      {%- elsif in_cart -%}
+        {%- capture amount_label -%}{% render 'format-price', price: remaining %}{%- endcapture -%}
+        {{ 'ossomosso_catalog.progress' | t: rate: rate_label, amount: amount_label | escape }}
+      {%- else -%}
+        {{ 'ossomosso_catalog.delivery' | t: rate: rate_label, limit: limit_label | escape }}
+      {%- endif -%}
+    </a>
+  </div>
+{%- endif -%}
+{% stylesheet %}
+  .osso-delivery { font-family: var(--font-body--family); font-size: .8125rem; font-weight: 400; line-height: 1.45; color: var(--color-foreground); text-transform: none; letter-spacing: normal; text-align: start; text-wrap: pretty; }
+  .osso-delivery a { color: inherit; display: inline-block; padding-block: .4rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .21em; text-decoration-color: currentColor; }
+  .osso-delivery a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .cart-totals .osso-delivery { text-align: end; }
+{% endstylesheet %}

@@ -12,7 +12,7 @@
   {% for group in catalog %}
     <section id="osso-panel-{{ section.id }}-{{ forloop.index }}" data-osso-panel="{{ forloop.index }}" aria-label="{%- render 'ossomosso-collection-label', group: group -%}">
       {% render 'ossomosso-clean-cards', source: group, count: section.settings.home_limit %}
-      <a class="osso-cat__more" href="{{ group.url }}">{{ 'ossomosso_catalog.view' | t }} <span aria-hidden="true">↗</span></a>
+      <a class="osso-cat__more" href="{{ group.url }}">{{ 'ossomosso_catalog.view' | t }}<span class="visually-hidden"> {{ group.title | escape }}</span> <span aria-hidden="true">↗</span></a>
     </section>
   {% endfor %}
 {% else %}
@@ -64,7 +64,9 @@
 
 .osso-cat__meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.22rem .7rem;padding:clamp(.65rem,1.35vw,1.05rem);font-size:.875rem;line-height:1.35}
 .osso-cat__identity{display:grid;gap:.16rem;min-width:0}
-.osso-cat__name{font-weight:600}
+.osso-cat__name{font-weight:600;overflow-wrap:anywhere;text-wrap:pretty}
+.osso-cat__stock{font-size:.8125rem;font-weight:600}
+.osso-cat .osso-cat__more:focus-visible{outline-offset:3px}
 .osso-cat__variant{font-size:.78rem}
 .osso-cat__price{white-space:nowrap;font-variant-numeric:tabular-nums}
 .osso-cat__more{display:inline-flex;align-items:center;gap:.45rem;color:inherit;text-underline-offset:.2em;font-size:.875rem;min-height:44px}

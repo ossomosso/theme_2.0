@@ -518,11 +518,12 @@
 },
   "ossomosso_christmas": {
     "banner": "CHRISTMAS GIFT IDEAS",
-    "eyebrow": "GIFTS TO KEEP",
+    "eyebrow": "DESIGNED IN MADRID",
     "title": "A Christmas",
     "emphasis": "by design.",
-    "body": "A little light for someone special. A piece for you. Mix your favourite lamps and vases and give thoughtful design this Christmas.",
-    "cta": "Find your gifts"
+    "body": "Choose a shape and colour for someone you know. We 3D print each lamp and vase to order in our Madrid studio.",
+    "image_alt": "Brisa lamp with a green base and a curved white shade",
+    "cta": "Explore the collection"
 },
   "ossomosso_bf": {
     "up_to": "UP TO {{ rate }}%",
@@ -544,6 +545,10 @@
     "subscribe": "Subscribe"
   },
   "ossomosso_catalog": {
+    "delivery": "Spain delivery {{ rate }} · Free from {{ limit }}",
+    "progress": "Delivery in Spain costs {{ rate }}. Add {{ amount }} for free shipping.",
+    "free": "Your order qualifies for free standard delivery in Spain.",
+    "tagged": "tagged “{{ tags }}”",
     "collection_view": "Collection view",
     "photo_view": "Full photo",
     "grid_view": "Grid",

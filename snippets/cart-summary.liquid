@@ -252,6 +252,9 @@
         {% endform %}
       </span>
     {% endif %}
+    {% if cart.item_count > 0 and cart.requires_shipping %}
+      {% render 'ossomosso-shipping-note', in_cart: true %}
+    {% endif %}
     <div class="cart-totals__item cart-totals__tax-note cart-primary-typography">
       {% render 'tax-info', has_discounts_enabled: settings.show_add_discount_code %}
     </div>

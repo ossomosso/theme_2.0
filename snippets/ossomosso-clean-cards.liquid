@@ -65,7 +65,7 @@
       %}
       {%- capture bg -%}{%- render 'ossomosso-photo-background', filename: photo_name -%}{%- endcapture -%}
       <li data-osso-model="{{ item.id }}">
-        <a class="osso-cat__card"{% if bg != blank %} style="--osso-card-bg: {{ bg | strip }};"{% endif %} href="{{ card_url }}">
+        <a class="osso-cat__card"{% if bg != blank %} style="--osso-card-bg: {{ bg | strip }};"{% endif %} href="{{ card_url | escape }}">
           <div class="osso-cat__photo">
             {% if photo %}
               {{ photo | image_url: width: card_image_width | image_tag: loading: 'lazy', widths: card_image_widths, sizes: card_image_sizes, alt: '' }}
@@ -76,7 +76,9 @@
                     sizes="{{ card_image_sizes }}"
                     srcset="{{ hover_photo | image_url: width: 320 }} 320w, {{ hover_photo | image_url: width: 640 }} 640w, {{ hover_photo | image_url: width: 900 }} 900w, {{ hover_photo | image_url: width: 1200 }} 1200w"
                   >
+                  {% # theme-check-disable RemoteAsset %}
                   <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="{{ hover_photo.width }}" height="{{ hover_photo.height }}" loading="lazy" decoding="async">
+                  {% # theme-check-enable RemoteAsset %}
                 </picture>
               {% endif %}
             {% else %}
@@ -90,7 +92,8 @@
                 <span class="osso-cat__variant">{% render 'ossomosso-color-name', value: variant.title %}</span>
               {% endunless %}
             </div>
-            <span class="osso-cat__price">{{ variant.price | money }}</span>
+            <span class="osso-cat__price">{% render 'format-price', price: variant.price %}</span>
+            {% unless variant.available %}<span class="osso-cat__stock">{{ 'content.product_badge_sold_out' | t | escape }}</span>{% endunless %}
           </div>
         </a>
       </li>
