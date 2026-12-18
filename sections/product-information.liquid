@@ -832,8 +832,8 @@
     margin-block-start: 1rem;
   }
   @media screen and (max-width: 749px) {
-    body:has(#shopify-section-{{ section.id }} .sticky-add-to-cart__bar[data-stuck="true"]) shopify-chat:not([open])::part(activator) {
-      translate: 0 -6rem;
+    body:has(#shopify-section-{{ section.id }} sticky-add-to-cart[data-variant-available="true"] .sticky-add-to-cart__bar[data-stuck="true"]) shopify-chat:not([open]) {
+      display: none;
     }
   }
 {% endstyle %}
