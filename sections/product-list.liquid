@@ -2,6 +2,12 @@
 
 {% liquid
   assign max_items = section.settings.max_products
+  assign fetch_items = max_items
+  if request.page_type == 'product' and product.id != blank
+    assign current_item_id = product.id
+    assign fetch_items = max_items | plus: 1
+  endif
+  assign printed_items = 0
 %}
 
 <div class="section-background color-{{ section.settings.color_scheme }}"></div>
@@ -26,8 +32,16 @@
 
   {% capture list_items %}
     {% if section.settings.collection != blank and shop.products_count != 0 %}
-      {% paginate section.settings.collection.products by max_items %}
-        {% for product in section.settings.collection.products limit: max_items %}
+      {% paginate section.settings.collection.products by fetch_items %}
+        {% for product in section.settings.collection.products limit: fetch_items %}
+          {% if current_item_id != blank and product.id == current_item_id %}
+            {% continue %}
+          {% endif %}
+          {% if printed_items >= max_items %}
+            {% break %}
+          {% endif %}
+          {% if printed_items > 0 %}<!--@list/split-->{% endif %}
+          {% assign printed_items = printed_items | plus: 1 %}
           <div
             class="resource-list__item"
           >
@@ -36,9 +50,6 @@
             {% # theme-check-enable UniqueStaticBlockId %}
           </div>
 
-          {% unless forloop.last %}
-            <!--@list/split-->
-          {% endunless %}
         {% endfor %}
       {% endpaginate %}
     {% else %}
@@ -67,7 +78,7 @@
     list_items: list_items,
     list_items_array: list_items_array,
     settings: section.settings,
-    slide_count: max_items,
+    slide_count: list_items_array.size,
     content_type: 'products',
     test_id: 'resource-list-grid'
   %}
