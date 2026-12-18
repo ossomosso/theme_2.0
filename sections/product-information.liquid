@@ -804,11 +804,12 @@
       grid-area: 1 / 1;
     }
     #shopify-section-{{ section.id }} .product-details > .group-block > .group-block-content:has(> .text-block > h1):has(> product-price > [ref="priceContainer"]) > .text-block > h1 {
-      font-size: clamp(1.9rem, 9.5vw, 2.8rem);
+      font-size: clamp(1.8rem, 10vw, 2.8rem);
+      max-inline-size: 15rem;
       line-height: 1.05;
       white-space: normal;
       overflow-wrap: break-word;
-      text-wrap: initial;
+      text-wrap: balance;
     }
     #shopify-section-{{ section.id }} .product-details > .group-block > .group-block-content:has(> .text-block > h1):has(> product-price > [ref="priceContainer"]) > product-price {
       display: contents;
@@ -820,6 +821,7 @@
       text-align: end;
     }
     #shopify-section-{{ section.id }} .product-details > .group-block > .group-block-content:has(> .text-block > h1):has(> product-price > [ref="priceContainer"]) > product-price .price {
+      font-weight: 400;
       font-variant-numeric: tabular-nums;
     }
   }
