@@ -846,9 +846,6 @@
         "email_signup_BD9FNk"
       ],
       "name": "t:names.email_signup",
-      "custom_css": [
-        "h2 em { font-style: normal; }"
-      ],
       "settings": {
         "content_direction": "column",
         "vertical_on_mobile": true,
