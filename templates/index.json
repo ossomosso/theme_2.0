@@ -522,9 +522,6 @@
     "ossomosso_hero_r7KfJh": {
       "type": "ossomosso-hero",
       "name": "Ossomosso - Hero",
-      "custom_css": [
-        "h1.osso-hero__title em { font-style: normal; }"
-      ],
       "settings": {
         "eyebrow": "Designed for everyday living",
         "title": "A new light",
@@ -536,7 +533,7 @@
         "image": "shopify://shop_images/Brisa-Verde-0374-Centrada-FDFAF6_91ec6257-a581-4a9f-98cd-bc6adda958b4.webp",
         "scroll_light": true,
         "caption": "",
-        "scroll_text": "",
+        "scroll_text": "3D printed · Made to order",
         "image_alt": "Brisa lamp with a green base and a curved white shade"
       }
     },

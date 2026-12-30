@@ -897,15 +897,10 @@
     },
     "ossomosso_product_story_en": {
       "type": "ossomosso-product-story",
-      "custom_css": [
-        ".osso-product-story__details-visual { aspect-ratio: 1 / 1; }",
-        ".osso-product-story__details-image { object-position: center 60%; }"
-      ],
       "blocks": {
         "details_mzHy3T": {
           "type": "details",
           "settings": {
-            "image": "shopify://shop_images/Champi-0436-Ambiente.webp",
             "image_fit": "cover",
             "image_background": "#efefef",
             "eyebrow": "The idea behind Champi",
