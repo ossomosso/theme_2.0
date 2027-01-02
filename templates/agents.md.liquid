@@ -1,0 +1,46 @@
+# {{ agents.store_name }}
+
+{{ agents.store_url }}
+
+## Nuestra marca / Our studio
+
+Ossomosso diseña objetos contemporáneos para el hogar en Madrid: iluminación ambiental, lámparas portátiles recargables y jarrones. La fabricación digital nos permite explorar la forma, la textura y el color; cada pieza está pensada para convivir con los objetos cotidianos.
+
+Ossomosso designs contemporary objects for the home in Madrid: ambient lighting, rechargeable portable lamps and vases. Digital fabrication lets us explore form, texture and colour in objects designed for everyday spaces.
+
+## Descubrir / Explore
+
+- [Colección / Collection]({{ agents.store_url }}/collections/all)
+- [Brisa Portátil / Brisa Portable]({{ agents.store_url }}/products/brisa-portable-lamp)
+- [Catálogo y páginas / Catalog and pages]({{ agents.sitemap_url }})
+
+Product pages and the catalog tools provide the current variants, specifications, availability and pricing. Use the buyer's market and currency where supported.
+
+## Commerce integration
+
+This store supports [Universal Commerce Protocol (UCP)](https://ucp.dev) for catalog discovery, carts and checkout.
+
+- Service profile: `GET {{ agents.ucp_discovery_url }}`
+- MCP endpoint: `POST {{ agents.mcp_endpoint_url }}`
+- Supported UCP versions: {{ agents.ucp_versions | join: ', ' }}
+- Sitemap: {{ agents.sitemap_url }}
+
+Retrieve tool schemas with MCP `tools/list` and use the capabilities and versions in the discovery profile. Follow returned checkout statuses, required review and handoff steps. For browser integrations, the store exposes [WebMCP storefront tools](https://shopify.dev/docs/api/web-mcp) and [checkout tools](https://shopify.dev/docs/agents/carts-and-checkout/checkout-webmcp). If an action requires a checkout handoff or the necessary tool is unavailable, use the provided continuation rather than bypassing checkout controls.
+
+Agent traffic uses the service's authentication and [Web Bot Auth](https://shopify.dev/docs/api/storefront#identifying-bots-with-web-bot-auth) requirements where applicable; respect rate limits and Retry-After.
+
+## Public browsing
+
+- Product pages: `/products/{handle}`
+- Collections: `/collections/{handle}`
+- Product JSON: `/products/{handle}.json`
+- Sitemap: {{ agents.sitemap_url }}
+
+## Store policies
+
+- [Privacidad / Privacy]({{ agents.store_url }}/policies/privacy-policy)
+- [Términos / Terms]({{ agents.store_url }}/policies/terms-of-service)
+- [Devoluciones / Returns]({{ agents.store_url }}/policies/refund-policy)
+- [Envíos / Shipping]({{ agents.store_url }}/policies/shipping-policy)
+
+The canonical agent-facing document is {{ agents.store_url }}/agents.md.
